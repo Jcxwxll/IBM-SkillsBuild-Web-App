@@ -1,4 +1,4 @@
-Bugs or defects
+No bugs or defects
 Compatibility checks
 Completed passed and peer reviewed
 Follows design guidelines
