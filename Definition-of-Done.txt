@@ -1,0 +1,5 @@
+Bugs or defects
+Compatibility checks
+Completed passed and peer reviewed
+Follows design guidelines
+Document user stories
