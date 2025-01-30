@@ -2,4 +2,5 @@ Bugs or defects
 Compatibility checks
 Completed passed and peer reviewed
 Follows design guidelines
-Document user stories
+Document the progress of user stories
+Using correct software(IntelliJ and Java17) for each user story
