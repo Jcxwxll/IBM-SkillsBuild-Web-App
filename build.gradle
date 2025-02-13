@@ -19,6 +19,7 @@ repositories {
 
 dependencies {
 	implementation 'org.projectlombok:lombok:1.18.26'
+	implementation 'mysql:mysql-connector-java:8.0.33'
 	annotationProcessor 'org.projectlombok:lombok:1.18.26'
 	compileOnly 'org.projectlombok:lombok'
 	runtimeOnly 'org.postgresql:postgresql'
