@@ -1,19 +1,29 @@
 package com.group13.skillsbuildapp.config;
 
 import com.group13.skillsbuildapp.repository.UserRepository;
+import com.group13.skillsbuildapp.service.CustomOAuth2UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+
+    private final UserRepository userRepository;
+    private final CustomOAuth2UserService customOAuth2UserService;
+
+    // Inject references in the constructor (or you can use @Autowired)
+    public SecurityConfig(UserRepository userRepository,
+                          CustomOAuth2UserService customOAuth2UserService) {
+        this.userRepository = userRepository;
+        this.customOAuth2UserService = customOAuth2UserService;
+    }
 
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
@@ -21,22 +31,21 @@ public class SecurityConfig {
     }
 
     /**
-     * Load users by their email from the database.
-     * This is the core method that tells Spring Security how to find users.
+     * Tells Spring how to load users from DB by email
      */
     @Bean
-    public UserDetailsService userDetailsService(UserRepository userRepository) {
+    public UserDetailsService userDetailsService() {
         return username -> userRepository.findByEmail(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
     }
 
     /**
-     * Provide an AuthenticationManager that uses our DaoAuthenticationProvider
-     * which in turn uses our custom UserDetailsService + a BCrypt password encoder.
+     * Build the AuthenticationManager with a DaoAuthenticationProvider
      */
     @Bean
-    public AuthenticationManager authManager(UserDetailsService userDetailsService,
-                                             BCryptPasswordEncoder passwordEncoder) {
+    public AuthenticationManager authenticationManager(
+            UserDetailsService userDetailsService,
+            BCryptPasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
@@ -44,24 +53,29 @@ public class SecurityConfig {
     }
 
     /**
-     * Define the SecurityFilterChain for our application:
-     * - permit access to /login, /register, and static resources
-     * - all other endpoints require authentication
-     * - if authenticated, default success URL = /dashboard
+     * Defines which endpoints are public, the login pages, and the OAuth2 GitHub login flow.
      */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/register", "/forgot-password",
-                                "/css/**", "/js/**", "/images/**")
+                        .requestMatchers("/", "/login", "/register", "/css/**", "/images/**")
                         .permitAll()
                         .anyRequest().authenticated()
                 )
-                .formLogin(login -> login
+                .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/dashboard", true)
                         .permitAll()
+                )
+                // Here's the GitHub OAuth2 login part
+                .oauth2Login(oauth -> oauth
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/dashboard", true)
+                        // Connect your custom OAuth2UserService here
+                        .userInfoEndpoint(userInfo -> userInfo
+                                .userService(customOAuth2UserService)
+                        )
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
