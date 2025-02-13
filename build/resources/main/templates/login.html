@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <!-- Link to the CSS file -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
@@ -15,11 +14,15 @@
         </div>
         <h2>Sign in</h2>
 
+        <!-- If Spring Security authentication fails, the page will be reloaded with ?error -->
+        <script th:if="${param.error}">
+            alert("Invalid credentials. Please try again.");
+        </script>
+
         <!-- Normal form-based login -->
         <form th:action="@{/login}" method="post">
             <div class="input-container">
                 <i class="fas fa-user"></i>
-                <!-- Keep 'name="username"' if Security expects 'username' as the login param -->
                 <input type="text" name="username" placeholder="Email" required>
             </div>
 
@@ -28,26 +31,36 @@
                 <input type="password" name="password" placeholder="Password" required>
             </div>
 
-            <button type="submit" class="login-btn">Login</button>
+            <!-- Buttons row -->
+            <div class="login-buttons">
+                <!-- Login submit -->
+                <button type="submit" class="login-btn">Login</button>
 
+                <!-- Forgot Password as a button -->
+                <button type="button" class="login-btn forgot-btn"
+                        onclick="location.href='/forgot-password'">
+                    Forgot Password?
+                </button>
+            </div>
+
+            <!-- Sign in with GitHub (OAuth2) -->
+            <div class="github-login">
+                <a th:href="@{/oauth2/authorization/github}" style="text-decoration:none;">
+                    <button type="button" class="login-btn github-btn">
+                        <i class="fab fa-github" style="margin-right: 8px;"></i>
+                        Sign in with GitHub
+                    </button>
+                </a>
+            </div>
+            
+            <!-- Register link -->
             <p class="register-link">
                 Don't have an account? <a th:href="@{/register}">Register now</a>
             </p>
         </form>
-
-        <hr style="margin: 20px 0;">
-        <div style="text-align: center;">
-            <p>Or sign in with GitHub:</p>
-            <!-- The link goes to the special /oauth2/authorization/github endpoint -->
-            <a th:href="@{/oauth2/authorization/github}" style="text-decoration:none;">
-                <button type="button" class="login-btn" style="background: #444;">
-                    <i class="fab fa-github" style="margin-right: 8px;"></i>
-                    Sign in with GitHub
-                </button>
-            </a>
-        </div>
     </div>
 </div>
 </body>
 </html>
+
 

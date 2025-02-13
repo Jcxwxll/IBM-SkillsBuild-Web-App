@@ -68,7 +68,7 @@ public class SecurityConfig {
                         .defaultSuccessUrl("/dashboard", true)
                         .permitAll()
                 )
-                // Here's the GitHub OAuth2 login part
+                // GitHub OAuth2 login
                 .oauth2Login(oauth -> oauth
                         .loginPage("/login")
                         .defaultSuccessUrl("/dashboard", true)
@@ -77,6 +77,13 @@ public class SecurityConfig {
                                 .userService(customOAuth2UserService)
                         )
                 )
+
+                // Remember me config:
+                .rememberMe(r -> r
+                        .rememberMeParameter("remember-me")   //
+                        .tokenValiditySeconds(86400)         // remembers for 1 day
+                )
+
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login")

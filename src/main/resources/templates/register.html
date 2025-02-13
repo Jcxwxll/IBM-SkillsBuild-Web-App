@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Register</title>
-    <!-- Link to the CSS file -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
@@ -15,10 +14,6 @@
         </div>
         <h2>Sign up</h2>
 
-        <!--
-            Form action points to /register (which you already have in AuthController)
-            Email and password are posted to registerUser() in AuthController
-        -->
         <form th:action="@{/register}" method="post">
             <div class="input-container">
                 <i class="fas fa-user"></i>

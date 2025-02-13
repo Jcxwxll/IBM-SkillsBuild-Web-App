@@ -114,3 +114,22 @@ input::placeholder {
     color: #FFD700;
     text-decoration: none;
 }
+
+.login-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+    justify-content: center;
+}
+
+.forgot-btn {
+    background: #D9534F;
+}
+
+.github-btn {
+    background: #444;
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    text-align: center;
+}

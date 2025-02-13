@@ -34,14 +34,12 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
                 new DefaultOAuth2UserService();
         OAuth2User oAuth2User = delegate.loadUser(userRequest);
 
-        // Extract attributes from GitHub’s user API response
+
         Map<String, Object> attributes = oAuth2User.getAttributes();
-        // Common GitHub attributes: "login", "id", "name", "email", "avatar_url", etc.
+
         String githubLogin = (String) attributes.get("login"); // GitHub username
         String githubEmail = (String) attributes.get("email"); // Possibly null if private
         if (githubEmail == null) {
-            // If the GitHub user's email is private or not returned,
-            // you might fallback to a placeholder or prompt them to update
             githubEmail = githubLogin + "@github.com";
         }
 
@@ -62,7 +60,6 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
         }
 
         // Return an OAuth2User with at least one authority (ROLE_USER)
-        // 'login' is used here as the principal's "username" attribute.
         return new DefaultOAuth2User(
                 Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")),
                 attributes,

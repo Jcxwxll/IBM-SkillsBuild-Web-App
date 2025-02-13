@@ -47,5 +47,11 @@ public class AuthController {
         // Renders dashboard.html (create it if not already present)
         return "dashboard";
     }
+
+    @GetMapping("/forgot-password")
+    public String showForgotPasswordPage() {
+        return "forgot-password"; // Renders forgot-password.html
+    }
+
 }
 
