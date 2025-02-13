@@ -16,17 +16,10 @@
         <h2>Sign up</h2>
 
         <!--
-            Form posts to /register (handled in AuthController)
-            capturing name, email & password to create a new user
+            Form action points to /register (which you already have in AuthController)
+            Email and password are posted to registerUser() in AuthController
         -->
         <form th:action="@{/register}" method="post">
-
-            <!-- New name input field -->
-            <div class="input-container">
-                <i class="fas fa-user"></i>
-                <input type="text" name="name" placeholder="Full Name" required>
-            </div>
-
             <div class="input-container">
                 <i class="fas fa-envelope"></i>
                 <input type="email" name="email" placeholder="Email" required>
@@ -40,7 +33,7 @@
             <button type="submit" class="login-btn">Register</button>
 
             <p class="register-link">
-                Already have an account? <a th:href="@{/login}">Log in</a>
+                Already have an account? <a href="/login">Log in</a>
             </p>
         </form>
     </div>
