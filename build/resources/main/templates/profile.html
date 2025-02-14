@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="profile-container">
+  <h1>My Profile</h1>
+
+  <!-- Error/Success Messages -->
+  <div th:if="${errorMessage}" style="color:red;">
+    <p th:text="${errorMessage}"></p>
+  </div>
+  <div th:if="${successMessage}" style="color:green;">
+    <p th:text="${successMessage}"></p>
+  </div>
+
+  <div class="profile-content">
+    <!-- Left side: Display the picture, or a default if none -->
+    <div class="profile-left">
+      <div class="profile-image-container">
+        <!-- If user has a BLOB, show the Base64 data URI -->
+        <img th:if="${user.profilePicture != null}"
+             th:src="${'data:image/jpeg;base64,' + user.profilePictureBase64}"
+             alt="Profile Picture"
+             class="profile-image">
+
+        <!-- If no image stored, show default avatar -->
+        <img th:if="${user.profilePicture == null}"
+             src="/images/default-avatar.png"
+             alt="Default Avatar"
+             class="profile-image">
+      </div>
+      <div class="profile-basic-info">
+        <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+      </div>
+    </div>
+
+    <!-- Right side: Edit form -->
+    <div class="profile-right">
+      <form th:action="@{/profile}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" th:value="${user.name}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">Bio/About Me:</label>
+          <textarea id="bio" name="bio" rows="3" th:text="${user.bio}"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Preferred Learning Topic:</label>
+          <input type="text" id="topic" name="preferredLearningTopic" th:value="${user.preferredLearningTopic}">
+        </div>
+
+        <!-- File input to upload the image into the DB -->
+        <div class="form-group">
+          <label for="profilePic">Upload New Profile Picture</label>
+          <input type="file" id="profilePic" name="profilePicture" accept="image/*">
+        </div>
+
+        <button type="submit">Save Changes</button>
+      </form>
+
+      <div style="margin-top: 20px;">
+        <a th:href="@{/dashboard}">Return to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
