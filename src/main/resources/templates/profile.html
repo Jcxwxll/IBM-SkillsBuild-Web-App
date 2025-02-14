@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="profile-container">
+  <h1>My Profile</h1>
+
+  <!-- If there's an error message or success message, display them -->
+  <div th:if="${errorMessage}" style="color:red;margin-bottom:10px;">
+    <p th:text="${errorMessage}"></p>
+  </div>
+  <div th:if="${successMessage}" style="color:green;margin-bottom:10px;">
+    <p th:text="${successMessage}"></p>
+  </div>
+
+  <!-- Display user data and let them edit it -->
+  <form th:action="@{/profile}" method="post">
+    <!-- The user object is in the model as 'user' -->
+
+    <div style="margin-bottom:10px;">
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" name="name"
+             th:value="${user.name}" required>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label for="bio">Bio / About Me:</label><br>
+      <textarea id="bio" name="bio" rows="3"
+                style="width: 300px;"
+                th:text="${user.bio}"></textarea>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label for="prefTopic">Preferred Learning Topic:</label><br>
+      <input type="text" id="prefTopic" name="preferredLearningTopic"
+             th:value="${user.preferredLearningTopic}">
+    </div>
+
+    <!-- If you want to show email (read-only) -->
+    <div style="margin-bottom:10px;">
+      <label>Email (read-only):</label><br>
+      <input type="email"
+             th:value="${user.email}"
+             readonly>
+    </div>
+
+    <button type="submit" style="padding:8px 16px;">Save Changes</button>
+  </form>
+
+  <!-- Link back to dashboard or wherever -->
+  <div style="margin-top:20px;">
+    <a th:href="@{/dashboard}">Return to Dashboard</a>
+  </div>
+</div>
+</body>
+</html>
