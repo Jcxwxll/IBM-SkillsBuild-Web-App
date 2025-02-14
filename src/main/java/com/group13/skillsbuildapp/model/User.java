@@ -36,6 +36,7 @@ public class User implements UserDetails {
     @Column(length = 500)
     private String bio;
     private String preferredLearningTopic;
+    private String profilePicturePath;
 
     // A constructor for new user creation
     public User(String name, String email, String password, String role) {
