@@ -18,7 +18,7 @@ public class SecurityConfig {
     private final UserRepository userRepository;
     private final CustomOAuth2UserService customOAuth2UserService;
 
-    // Inject references in the constructor (or you can use @Autowired)
+
     public SecurityConfig(UserRepository userRepository,
                           CustomOAuth2UserService customOAuth2UserService) {
         this.userRepository = userRepository;
@@ -30,18 +30,12 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Tells Spring how to load users from DB by email
-     */
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> userRepository.findByEmail(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
     }
 
-    /**
-     * Build the AuthenticationManager with a DaoAuthenticationProvider
-     */
     @Bean
     public AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
@@ -52,9 +46,6 @@ public class SecurityConfig {
         return new ProviderManager(provider);
     }
 
-    /**
-     * Defines which endpoints are public, the login pages, and the OAuth2 GitHub login flow.
-     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -72,7 +63,6 @@ public class SecurityConfig {
                 .oauth2Login(oauth -> oauth
                         .loginPage("/login")
                         .defaultSuccessUrl("/dashboard", true)
-                        // Connect your custom OAuth2UserService here
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(customOAuth2UserService)
                         )

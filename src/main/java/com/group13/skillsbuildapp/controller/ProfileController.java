@@ -19,24 +19,16 @@ public class ProfileController {
         this.userService = userService;
     }
 
-    /**
-     * GET /profile - Display the user's current profile info
-     */
     @GetMapping("/profile")
     public String showProfilePage(@AuthenticationPrincipal User loggedInUser,
                                   Model model) {
-        // The @AuthenticationPrincipal user is your currently logged-in user
-        // We fetch the latest from DB in case there's new data
         User userFromDb = userRepository.findById(loggedInUser.getId())
                 .orElse(loggedInUser);
 
         model.addAttribute("user", userFromDb);
-        return "profile"; // Renders profile.html
+        return "profile";
     }
 
-    /**
-     * POST /profile - Process updates to the user's profile
-     */
     @PostMapping("/profile")
     public String updateProfile(@AuthenticationPrincipal User loggedInUser,
                                 @RequestParam String name,

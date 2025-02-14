@@ -19,10 +19,7 @@ public class UserService {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    /**
-     * For registering a new user (example).
-     * If you have a role, set it to "ROLE_USER" by default.
-     */
+
     public void registerUser(String name, String email, String password) {
         // Example check for existing user
         Optional<User> existing = userRepository.findByEmail(email);
@@ -35,16 +32,11 @@ public class UserService {
         userRepository.save(newUser);
     }
 
-    /**
-     * Find a user by email (example).
-     */
+
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
 
-    /**
-     * Updates the user's profile fields: name, bio, preferred topic, etc.
-     */
     public void updateUserProfile(Long userId, String name,
                                   String bio, String preferredLearningTopic) {
 
