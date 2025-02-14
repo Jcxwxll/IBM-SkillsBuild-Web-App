@@ -51,4 +51,12 @@ public class UserService {
         // Save to DB
         userRepository.save(user);
     }
+
+    public void updateUserProfilePicture(Long userId, String newFilename) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found."));
+        user.setProfilePicturePath(newFilename);
+        userRepository.save(user);
+    }
+
 }
