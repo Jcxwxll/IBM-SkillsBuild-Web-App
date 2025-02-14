@@ -15,24 +15,48 @@ public class UserService {
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        // You can also autowire a separate bean, but instantiating here is fine
+        // Alternatively, you could @Autowired a passwordEncoder bean from SecurityConfig
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    // Updated to include "name"
+    /**
+     * For registering a new user (example).
+     * If you have a role, set it to "ROLE_USER" by default.
+     */
     public void registerUser(String name, String email, String password) {
-        // Optional: Check if user with this email already exists
+        // Example check for existing user
         Optional<User> existing = userRepository.findByEmail(email);
         if (existing.isPresent()) {
-            throw new RuntimeException("User with email '" + email + "' already exists!");
+            throw new RuntimeException("Email " + email + " is already taken");
         }
 
         String hashedPassword = passwordEncoder.encode(password);
-        User newUser = new User(name, email, hashedPassword);
+        User newUser = new User(name, email, hashedPassword, "ROLE_USER");
         userRepository.save(newUser);
     }
 
+    /**
+     * Find a user by email (example).
+     */
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
+    }
+
+    /**
+     * Updates the user's profile fields: name, bio, preferred topic, etc.
+     */
+    public void updateUserProfile(Long userId, String name,
+                                  String bio, String preferredLearningTopic) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found."));
+
+        // Update fields
+        user.setName(name);
+        user.setBio(bio);
+        user.setPreferredLearningTopic(preferredLearningTopic);
+
+        // Save to DB
+        userRepository.save(user);
     }
 }
