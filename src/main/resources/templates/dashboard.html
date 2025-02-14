@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <title>Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Welcome to the Dashboard</h1>
-<p>You are now logged in!</p>
-<a th:href="@{/logout}">Logout</a>
+<header>
+  <h1>Welcome to the Dashboard</h1>
+  <!-- Example nav -->
+  <nav>
+    <a th:href="@{/profile}">My Profile</a> |
+    <a th:href="@{/logout}">Logout</a>
+  </nav>
+</header>
+
+<!-- Dashboard content here -->
+<div>
+  <p>You are now logged in! Your personalized info can be managed in My Profile.</p>
+</div>
 </body>
 </html>
+
