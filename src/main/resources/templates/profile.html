@@ -6,55 +6,77 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
 <div class="profile-container">
   <h1>My Profile</h1>
 
-  <!-- If there's an error message or success message, display them -->
-  <div th:if="${errorMessage}" style="color:red;margin-bottom:10px;">
-    <p th:text="${errorMessage}"></p>
-  </div>
-  <div th:if="${successMessage}" style="color:green;margin-bottom:10px;">
-    <p th:text="${successMessage}"></p>
-  </div>
+  <!-- Display success/error messages -->
+  <div th:if="${errorMessage}" class="profile-error" th:text="${errorMessage}"></div>
+  <div th:if="${successMessage}" class="profile-success" th:text="${successMessage}"></div>
 
-  <!-- Display user data and let them edit it -->
-  <form th:action="@{/profile}" method="post">
-    <!-- The user object is in the model as 'user' -->
+  <div class="profile-content">
+    <!-- Left column: profile picture & basic info -->
+    <div class="profile-left">
+      <div class="profile-image-container">
+        <img th:if="${user.profilePicturePath != null}"
+             th:src="@{/uploads/{fileName}(fileName=${user.profilePicturePath})}"
+             alt="Profile Picture"
+             class="profile-image">
 
-    <div style="margin-bottom:10px;">
-      <label for="name">Name:</label><br>
-      <input type="text" id="name" name="name"
-             th:value="${user.name}" required>
+        <!-- If no profile pic, show a default placeholder -->
+        <img th:if="${user.profilePicturePath == null}"
+             src="/images/default-avatar.png"
+             alt="Default Avatar"
+             class="profile-image">
+      </div>
+
+      <div class="profile-basic-info">
+        <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+      </div>
     </div>
 
-    <div style="margin-bottom:10px;">
-      <label for="bio">Bio / About Me:</label><br>
-      <textarea id="bio" name="bio" rows="3"
-                style="width: 300px;"
-                th:text="${user.bio}"></textarea>
+    <!-- Right column: Edit form -->
+    <div class="profile-right">
+      <form th:action="@{/profile}" method="post" enctype="multipart/form-data">
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name"
+                 th:value="${user.name}" required>
+        </div>
+
+        <!-- Bio -->
+        <div class="form-group">
+          <label for="bio">Bio/About Me</label>
+          <textarea id="bio" name="bio"
+                    rows="3"
+                    th:text="${user.bio}"></textarea>
+        </div>
+
+        <!-- Preferred topic -->
+        <div class="form-group">
+          <label for="prefTopic">Preferred Learning Topic</label>
+          <input type="text" id="prefTopic" name="preferredLearningTopic"
+                 th:value="${user.preferredLearningTopic}">
+        </div>
+
+        <!-- Upload new profile picture -->
+        <div class="form-group">
+          <label for="profilePic">Upload New Profile Picture</label>
+          <input type="file" id="profilePic" name="profilePicture"
+                 accept="image/*">
+        </div>
+
+        <button type="submit" class="btn-save">Save Changes</button>
+      </form>
+
+      <div style="margin-top: 20px;">
+        <a th:href="@{/dashboard}" class="btn-back">Return to Dashboard</a>
+      </div>
     </div>
-
-    <div style="margin-bottom:10px;">
-      <label for="prefTopic">Preferred Learning Topic:</label><br>
-      <input type="text" id="prefTopic" name="preferredLearningTopic"
-             th:value="${user.preferredLearningTopic}">
-    </div>
-
-    <!-- If you want to show email (read-only) -->
-    <div style="margin-bottom:10px;">
-      <label>Email (read-only):</label><br>
-      <input type="email"
-             th:value="${user.email}"
-             readonly>
-    </div>
-
-    <button type="submit" style="padding:8px 16px;">Save Changes</button>
-  </form>
-
-  <!-- Link back to dashboard or wherever -->
-  <div style="margin-top:20px;">
-    <a th:href="@{/dashboard}">Return to Dashboard</a>
   </div>
 </div>
+
 </body>
 </html>
