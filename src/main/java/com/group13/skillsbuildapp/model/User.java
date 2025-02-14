@@ -8,6 +8,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Collections;
 
+/**
+ * Represents a user in the system.
+ * Now includes 'bio' and 'preferredLearningTopic' for profile customization.
+ */
 @Entity
 @Table(name = "users")
 @Getter
@@ -20,7 +24,6 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // New name column
     @Column(nullable = false)
     private String name;
 
@@ -30,44 +33,46 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    // Convenience constructor for creating a new User without an explicit id
-    public User(String name, String email, String password) {
+    // Role field (e.g., "ROLE_USER" or "ROLE_ADMIN")
+    @Column(nullable = false)
+    private String role;
+
+    // New profile fields
+    @Column(length = 500)
+    private String bio;
+
+    private String preferredLearningTopic;
+
+    // A convenient constructor for new user creation
+    public User(String name, String email, String password, String role) {
         this.name = name;
         this.email = email;
         this.password = password;
+        this.role = role;
     }
 
-    // UserDetails interface methods
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // No roles for now, returning empty
+        // If you want roles to work properly, you could return:
+        // return Collections.singletonList(new SimpleGrantedAuthority(role));
+        // For now, an empty set is fine if you haven't fully set up role-based security.
         return Collections.emptyList();
     }
 
     @Override
     public String getUsername() {
-        // Spring Security will treat 'email' as the username
-        return this.email;
+        // Spring Security uses this for authentication (your 'email' is the username).
+        return email;
     }
 
+    // UserDetails interface stubs:
     @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
+    public boolean isAccountNonExpired() { return true; }
     @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
+    public boolean isAccountNonLocked() { return true; }
     @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
+    public boolean isCredentialsNonExpired() { return true; }
     @Override
-    public boolean isEnabled() {
-        return true;
-    }
+    public boolean isEnabled() { return true; }
 }
 
