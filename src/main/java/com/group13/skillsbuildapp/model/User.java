@@ -38,16 +38,11 @@ public class User implements UserDetails {
     private String bio;
     private String preferredLearningTopic;
 
-    /**
-     * Storing raw image data as a BLOB in the DB.
-     */
-    @Lob
-    private byte[] profilePicture;  // This is your BLOB column
+    //Storing raw image data as a BLOB in the DB
 
-    /**
-     * Convenience method to return a Base64-encoded version of the BLOB.
-     * Useful for embedding in an <img> data URI.
-     */
+    @Lob
+    private byte[] profilePicture;
+
     @Transient
     public String getProfilePictureBase64() {
         if (profilePicture == null || profilePicture.length == 0) {
