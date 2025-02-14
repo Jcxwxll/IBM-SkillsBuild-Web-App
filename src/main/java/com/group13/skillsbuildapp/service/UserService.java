@@ -52,11 +52,12 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public void updateUserProfilePicture(Long userId, String newFilename) {
+    public void updateUserProfilePictureBlob(Long userId, byte[] pictureBytes) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found."));
-        user.setProfilePicturePath(newFilename);
+        user.setProfilePicture(pictureBytes);
         userRepository.save(user);
     }
+
 
 }
