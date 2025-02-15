@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Completion</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(to bottom, #4A90E2, #142850);
+            color: #fff;
+            padding: 20px;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            display: block;
+            width: 100%;
+            border: none;
+            border-radius: 3px;
+        }
+        button {
+            background: #0072c6;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: rgba(0, 0, 0, 0.2);
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+<h1>Record Course Completion</h1>
+<form id="completionForm">
+    <!-- Student ID as a number (9 digits) -->
+    <input type="number" id="studentId" placeholder="Enter 9-digit Student ID" required>
+    <!-- Course ID as a number (5 digits) -->
+    <input type="number" id="courseId" placeholder="Enter 5-digit Course ID" required>
+    <button type="submit">Record Completion</button>
+</form>
+
+<div id="history"></div>
+
+<script>
+    // Handle form submission
+    document.getElementById('completionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const studentId = Number(document.getElementById('studentId').value.trim());
+        const courseId = Number(document.getElementById('courseId').value.trim());
+
+        const response = await fetch('/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ studentId, courseId })
+        });
+
+        if (response.ok) {
+            loadHistory(studentId);
+        } else {
+            alert('Error recording completion.');
+        }
+    });
+
+    // Load completion history for a student
+    async function loadHistory(studentId) {
+        const res = await fetch(`/completions/${studentId}`);
+        if (res.ok) {
+            const data = await res.json();
+            let html = '<h2>Your Completion History</h2><ul>';
+            data.forEach(item => {
+                const date = new Date(item.completionDate).toLocaleString();
+                html += `<li>Course ${item.courseId} - Completed on ${date}</li>`;
+            });
+            html += '</ul>';
+            document.getElementById('history').innerHTML = html;
+        } else {
+            document.getElementById('history').innerHTML = '<p>Error loading history.</p>';
+        }
+    }
+</script>
+</body>
+</html>
