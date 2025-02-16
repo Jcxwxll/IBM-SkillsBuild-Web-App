@@ -10,15 +10,22 @@ import java.util.List;
 
 @Controller
 public class CourseController {
-    @GetMapping("/courses")
+
+    @GetMapping("/dashboard")
     public String showCourses(Model model) {
         List<Course> courses = Arrays.asList(
-                new Course("Introduction to AI", "https://academic.ibm.com/a2mt/downloads/artificial_intelligence#/"),
-                new Course("IBM Cloud", "https://academic.ibm.com/a2mt/downloads/ibm_cloud#/"),
-                new Course("Dat science", " https://academic.ibm.com/a2mt/downloads/data_science#/")
+                new Course("Introduction to AI",
+                        "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030?channelId=CNL_LCB_1567443069285",
+                        "Learn the basics of Artificial Intelligence and its real-world applications."),
+                new Course("IBM Cloud",
+                        "https://skillsbuild.org/cloud-course",
+                        "Explore IBM Cloud services, deployment models, and best practices."),
+                new Course("Data Science",
+                        "https://skillsbuild.org/data-science-course",
+                        "Master essential data analysis and machine learning techniques.")
         );
 
         model.addAttribute("courses", courses);
-        return "courses"; // This should match courses.html in your templates folder
+        return "dashboard"; // or "dashboard" if you prefer
     }
 }

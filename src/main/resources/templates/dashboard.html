@@ -5,45 +5,55 @@
   <title>IBM SkillsBuild</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-
 <body>
 
-
-<header>
-  <h1>IBM SkillsBuilds</h1>
-  <!-- Example nav -->
-  <nav>
-    <a th:href="@{/profile}">My Profile</a> |
-    <a th:href="@{/logout}">Logout</a>
-  </nav>
+<!-- Header -->
+<header class="header">
+  <div class="header-content">
+    <h1 class="site-title">IBM SkillsBuild</h1>
+    <nav class="navbar">
+      <a th:href="@{/profile}">My Profile</a>
+      <a th:href="@{/logout}">Logout</a>
+    </nav>
+  </div>
 </header>
 
-<div class="sub-header">
-  <p>Explore IBM SkillsBuild courses and expand your knowledge in AI, Blockchain, and Professional Skills.</p>
-</div>
-
-<main>
-  <div class="courses-container">
-
-    <ul class="course-list">
-
-      <li th:each="course : ${courses}">
-        <a th:href="${course.url}" th:text="${course.name}" target="_blank"></a>
-      </li>
-    </ul>
-
-    <!-- Display message if no courses are available -->
-    <p th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
-  </div>
-
-  <section>
-    <p>Explore the available courses and start learning today!</p>
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Boost Your Tech Skills Section -->
+  <section class="boost-section">
+    <h2>Boost Your Tech Skills</h2>
+    <p>Explore courses in AI, Blockchain, Cloud, Data Science, and more. Start learning now!</p>
   </section>
 
-  <p>You are now logged in! Your personalized info can be managed in My Profile.</p>
+  <!-- Courses Section -->
+  <section class="courses-section">
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
+
+    <div class="course-grid">
+      <div class="course-card" th:each="course : ${courses}">
+        <h3 th:text="${course.name}">Course Name</h3>
+        <p th:text="${course.description}">Course description will appear here with proper readability and line spacing to ensure clear reading experience.</p>
+        <a class="course-button"
+           th:href="${course.url}"
+           target="_blank">
+          View Course
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section">
+    <h3>Continue Your Learning Journey</h3>
+    <p>Explore our courses to earn badges, track progress, and advance your career. Manage your profile to track your achievements.</p>
+  </section>
 </main>
 
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
-

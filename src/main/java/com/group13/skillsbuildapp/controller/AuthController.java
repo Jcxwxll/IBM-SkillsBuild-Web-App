@@ -42,11 +42,11 @@ public class AuthController {
         return "redirect:/login";
     }
 
-    @GetMapping("/dashboard")
-    public String showDashboard() {
+    //@GetMapping("/dashboard")
+    //public String showDashboard() {
         // Renders dashboard.html (create it if not already present)
-        return "dashboard";
-    }
+        //return "dashboard";
+    //}
 
     @GetMapping("/forgot-password")
     public String showForgotPasswordPage() {
