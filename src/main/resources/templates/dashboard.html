@@ -30,15 +30,12 @@
   <section class="courses-section">
     <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
 
-    <div class="course-grid">
-      <div class="course-card" th:each="course : ${courses}">
-        <h3 th:text="${course.name}">Course Name</h3>
-        <p th:text="${course.description}">Course description will appear here with proper readability and line spacing to ensure clear reading experience.</p>
-        <a class="course-button"
-           th:href="${course.url}"
-           target="_blank">
-          View Course
-        </a>
+    <div class="course-grid" th:each="course : ${courses}">
+      <div class="course-card">
+        <h2 th:text="${course.name}">Course Name</h2>
+        <p th:text="${course.description}">Course description</p>
+        <p><strong>Category:</strong> <span th:text="${course.category}">AI & Machine Learning</span></p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
       </div>
     </div>
   </section>
