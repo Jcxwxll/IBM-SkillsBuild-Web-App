@@ -244,14 +244,97 @@ input::placeholder {
     background-color: rgba(255,255,255,0.4);
 }
 
-.courses-container {
-    width: 80%;
-    margin: auto;
+/* Styling for Header Title */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
     text-align: center;
 }
 
+/* Main Content Adjustments */
+main {
+    margin-top: 80px; /* Adds space below the fixed header */
+    padding: 20px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 10px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #2A4B8D, #1B335A); /* Gradient background */
+    color: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: #4DA6FF;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    color: #FFCC00;
+}
+
+/* Main Content */
+main {
+    margin-top: 120px; /* Ensures content is below the fixed header */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Course List Styling */
+.courses-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    width: 60%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
 .course-list {
-    list-style: none;
+    list-style-type: none;
     padding: 0;
 }
 
@@ -261,10 +344,26 @@ input::placeholder {
 
 .course-list a {
     text-decoration: none;
-    color: #007bff;
+    color: #FFD700;
     font-weight: bold;
+    font-size: 18px;
 }
 
 .course-list a:hover {
-    text-decoration: underline;
+    color: #FF5733;
+}
+
+/* Ensure the text is centered properly */
+p {
+    font-size: 18px;
+    max-width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+/* Fix for misalignment */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }

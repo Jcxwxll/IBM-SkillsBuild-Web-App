@@ -5,8 +5,10 @@
   <title>IBM SkillsBuild</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<h1>IBM SkillsBuilds</h1>
+
 <body>
+
+
 
 <div class="courses-container">
   <p>Explore IBM SkillsBuild courses and expand your knowledge in AI, Blockchain, and Professional Skills.</p>
@@ -20,12 +22,22 @@
 </div>
 
 <header>
+  <h1>IBM SkillsBuilds</h1>
   <!-- Example nav -->
   <nav>
     <a th:href="@{/profile}">My Profile</a> |
     <a th:href="@{/logout}">Logout</a>
   </nav>
 </header>
+
+<main>
+  <p>Explore the available courses and start learning today!</p>
+  <ul>
+    <li th:each="course : ${courses}">
+      <a th:text="${course.name}" th:href="${course.url}" target="_blank"></a>
+    </li>
+  </ul>
+</main>
 <!-- Dashboard content here -->
 <div>
   <p>You are now logged in! Your personalized info can be managed in My Profile.</p>
