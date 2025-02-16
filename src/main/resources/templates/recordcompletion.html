@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Course Completion</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
     <style>
         body {
             font-family: sans-serif;
@@ -42,10 +44,21 @@
             padding: 8px;
             border-radius: 3px;
         }
+        /* Style for the success message */
+        .success-message {
+            background-color: #dfd;
+            color: #060;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 3px;
+        }
     </style>
 </head>
 <body>
 <h1>Record Course Completion</h1>
+<!-- Container for success messages -->
+<div id="message-container"></div>
+
 <form id="completionForm">
     <!-- Student ID as a number (9 digits) -->
     <input type="number" id="studentId" placeholder="Enter 9-digit Student ID" required>
@@ -57,6 +70,10 @@
 <div id="history"></div>
 
 <script>
+    // Retrieve CSRF token and header name from meta tags
+    const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
     // Handle form submission
     document.getElementById('completionForm').addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -65,16 +82,36 @@
 
         const response = await fetch('/completions', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                [csrfHeader]: csrfToken  // Include the CSRF token header
+            },
             body: JSON.stringify({ studentId, courseId })
         });
 
         if (response.ok) {
+            // Display success message
+            displaySuccessMessage("Course completion recorded successfully!");
+            // Then load the updated history
             loadHistory(studentId);
         } else {
             alert('Error recording completion.');
         }
     });
+
+    // Function to display a success message
+    function displaySuccessMessage(message) {
+        const messageContainer = document.getElementById('message-container');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'success-message';
+        msgDiv.textContent = message;
+        messageContainer.appendChild(msgDiv);
+
+        // Remove the message after 3 seconds
+        setTimeout(() => {
+            msgDiv.remove();
+        }, 3000);
+    }
 
     // Load completion history for a student
     async function loadHistory(studentId) {

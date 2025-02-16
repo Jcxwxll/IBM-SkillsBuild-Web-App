@@ -14,11 +14,11 @@ public class CompletionRecord {
     @Column(name = "completion_date")
     private LocalDateTime completionDate;
 
-    // Course ID as a 5-digit number (Integer)
+    // course ID as a 5 digit number
     @Column(name = "course_id")
     private Integer courseId;
 
-    // Student ID as a 9-digit number (Long)
+    // student ID as a 9 digit number
     @Column(name = "student_id")
     private Long studentId;
 
@@ -31,7 +31,7 @@ public class CompletionRecord {
         this.completionDate = completionDate;
     }
 
-    // Getters and Setters
+    // getters & setters
 
     public Long getId() {
         return id;
