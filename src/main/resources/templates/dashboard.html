@@ -2,19 +2,30 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>Dashboard</title>
+  <title>IBM SkillsBuild</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+<h1>IBM SkillsBuilds</h1>
 <body>
+
+<div class="courses-container">
+  <p>Explore IBM SkillsBuild courses and expand your knowledge in AI, Blockchain, and Professional Skills.</p>
+
+  <ul class="course-list">
+    <!-- Dynamically generate course links from the backend -->
+    <li th:each="course : ${courses}">
+      <a th:href="${course.url}" th:text="${course.name}" target="_blank"></a>
+    </li>
+  </ul>
+</div>
+
 <header>
-  <h1>ibm skills</h1>
   <!-- Example nav -->
   <nav>
     <a th:href="@{/profile}">My Profile</a> |
     <a th:href="@{/logout}">Logout</a>
   </nav>
 </header>
-
 <!-- Dashboard content here -->
 <div>
   <p>You are now logged in! Your personalized info can be managed in My Profile.</p>
