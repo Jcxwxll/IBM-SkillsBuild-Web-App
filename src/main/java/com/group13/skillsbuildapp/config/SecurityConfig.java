@@ -18,7 +18,6 @@ public class SecurityConfig {
     private final UserRepository userRepository;
     private final CustomOAuth2UserService customOAuth2UserService;
 
-
     public SecurityConfig(UserRepository userRepository,
                           CustomOAuth2UserService customOAuth2UserService) {
         this.userRepository = userRepository;
@@ -50,7 +49,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/register", "/css/**", "/images/**")
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/register",
+                                "/forgot-password",  // <-- ADDED for Forgot Password
+                                "/css/**",
+                                "/images/**"
+                        )
                         .permitAll()
                         .anyRequest().authenticated()
                 )
@@ -67,13 +73,11 @@ public class SecurityConfig {
                                 .userService(customOAuth2UserService)
                         )
                 )
-
                 // Remember me config:
                 .rememberMe(r -> r
-                        .rememberMeParameter("remember-me")   //
-                        .tokenValiditySeconds(86400)         // remembers for 1 day
+                        .rememberMeParameter("remember-me")
+                        .tokenValiditySeconds(86400)
                 )
-
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login")
@@ -83,4 +87,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-
