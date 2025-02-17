@@ -367,6 +367,25 @@ input::placeholder {
     line-height: 1.6;
 }
 
+.record-completion-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.record-completion-section p {
+    margin-bottom: 1rem;
+}
+.record-completion-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+
 /************************************
   FOOTER
 ************************************/
@@ -407,3 +426,4 @@ input::placeholder {
         font-size: 1.6rem;
     }
 }
+
