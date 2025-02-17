@@ -28,7 +28,7 @@ a:hover {
 ************************************/
 .main-header {
     background: rgba(0, 0, 0, 0.2);
-    padding: 1rem 2rem;
+    padding: 0.5rem 1rem;
     position: fixed;
     width: 100%;
     top: 0;
@@ -416,6 +416,46 @@ input::placeholder {
     /* additional styling as needed */
 }
 
+
+/************************************
+  SEARCH BAR AND FILTER STYLES
+************************************/
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-section form {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-section input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    background-color: white;
+    color: black;
+}
+
+.search-section button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #FFD700;
+    color: #142850;
+    border: none;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+.search-section button:hover {
+    background-color: #ffc300;
+}
 
 /************************************
   FOOTER
