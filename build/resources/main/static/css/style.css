@@ -6,15 +6,25 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 html, body {
     font-family: Arial, sans-serif;
     background: #142850;
     color: #fff;
+    min-height: 100vh;
+}
+
+/* Global anchor styling: all links will be yellow */
+a {
+    text-decoration: none;
+    color: #FFD700;
+    transition: 0.3s;
+}
+a:hover {
+    color: #fff;
 }
 
 /************************************
-  HEADER (Used on Dashboard)
+  HEADER (Dashboard & Global)
 ************************************/
 .main-header {
     background: rgba(0, 0, 0, 0.2);
@@ -38,14 +48,8 @@ html, body {
     color: #FFD700;
 }
 .main-header nav a {
-    color: #FFD700;
     margin-left: 1rem;
-    text-decoration: none;
     font-weight: 600;
-    transition: color 0.3s;
-}
-.main-header nav a:hover {
-    color: #fff;
 }
 
 /************************************
@@ -56,15 +60,15 @@ html, body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100vh; /* Centers vertically */
+    height: 100vh; /* Center vertically */
 }
 .login-card {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255,255,255,0.1);
     padding: 30px;
     border-radius: 15px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255,255,255,0.2);
     text-align: center;
     width: 400px;
 }
@@ -80,7 +84,7 @@ html, body {
 .input-container {
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255,255,255,0.2);
     border-radius: 5px;
     padding: 10px;
     margin: 10px 0;
@@ -98,7 +102,7 @@ input {
     width: 100%;
 }
 input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255,255,255,0.7);
 }
 .extra-options {
     display: flex;
@@ -111,11 +115,10 @@ input::placeholder {
 }
 .extra-options a {
     color: #FFD700;
-    text-decoration: none;
 }
 .login-btn {
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
     color: white;
     font-size: 16px;
     padding: 10px;
@@ -125,7 +128,7 @@ input::placeholder {
     transition: 0.3s;
 }
 .login-btn:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255,255,255,0.4);
 }
 .register-link {
     margin-top: 15px;
@@ -134,7 +137,6 @@ input::placeholder {
 }
 .register-link a {
     color: #FFD700;
-    text-decoration: none;
 }
 .login-buttons {
     display: flex;
@@ -154,16 +156,15 @@ input::placeholder {
 }
 
 /************************************
-  PROFILE PAGE STYLES (Original, Fixed)
+  PROFILE PAGE STYLES (Original)
 ************************************/
 .profile-container {
     max-width: 800px;
-    margin: 100px auto 40px auto; /* Top margin accounts for fixed header */
-    background: rgba(255, 255, 255, 0.1);
+    margin: 100px auto 40px auto; /* Account for fixed header */
+    background: rgba(255,255,255,0.1);
     border-radius: 8px;
     padding: 20px;
     backdrop-filter: blur(10px);
-    /* Remove any extra background block */
 }
 .profile-container h1 {
     text-align: center;
@@ -254,15 +255,13 @@ input::placeholder {
   DASHBOARD PAGE STYLES (Updated)
 ************************************/
 .dashboard-main {
-    margin-top: 100px; /* ensure space for fixed header */
+    margin-top: 100px;
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
     padding: 1rem 2rem;
     text-align: center;
 }
-
-/* Hero Section */
 .hero-section {
     text-align: center;
     margin-bottom: 2rem;
@@ -278,8 +277,6 @@ input::placeholder {
     line-height: 1.6;
     font-size: 1rem;
 }
-
-/* Courses Section */
 .courses-section {
     background: rgba(255,255,255,0.1);
     padding: 1.5rem;
@@ -297,8 +294,6 @@ input::placeholder {
     font-weight: 600;
     margin-bottom: 1rem;
 }
-
-/* Horizontal Course Row */
 .course-row {
     display: flex;
     flex-direction: row;
@@ -313,8 +308,6 @@ input::placeholder {
     background-color: rgba(255,215,0,0.7);
     border-radius: 3px;
 }
-
-/* Course Card */
 .course-card {
     background: rgba(0,0,0,0.2);
     border-radius: 8px;
@@ -357,8 +350,6 @@ input::placeholder {
 .course-button:hover {
     background-color: #ffc300;
 }
-
-/* Info Section on Dashboard */
 .info-section {
     background: rgba(255,255,255,0.1);
     padding: 1.5rem;
@@ -382,7 +373,7 @@ input::placeholder {
 .main-footer {
     background: rgba(0,0,0,0.2);
     text-align: center;
-    padding: 1rem;
+    padding: 3rem;
     margin-top: 2rem;
 }
 .main-footer p {
