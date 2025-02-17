@@ -33,15 +33,18 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String role;
 
-    //user profile management
+    // user profile management
     @Column(length = 500)
     private String bio;
     private String preferredLearningTopic;
 
-    //Storing raw image data as a BLOB in the DB
-
+    // Storing raw image data as a BLOB in the DB
     @Lob
     private byte[] profilePicture;
+
+    // NEW: Token for password reset
+    @Column(name = "reset_token")
+    private String resetToken;
 
     @Transient
     public String getProfilePictureBase64() {
@@ -68,7 +71,6 @@ public class User implements UserDetails {
     public String getUsername() {
         return email;
     }
-
     @Override
     public boolean isAccountNonExpired() { return true; }
     @Override
@@ -78,4 +80,3 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() { return true; }
 }
-

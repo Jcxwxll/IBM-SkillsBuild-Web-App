@@ -19,7 +19,6 @@ public class UserService {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-
     public void registerUser(String name, String email, String password) {
         // Example check for existing user
         Optional<User> existing = userRepository.findByEmail(email);
@@ -32,7 +31,6 @@ public class UserService {
         userRepository.save(newUser);
     }
 
-
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
@@ -43,12 +41,10 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found."));
 
-        // Update fields
         user.setName(name);
         user.setBio(bio);
         user.setPreferredLearningTopic(preferredLearningTopic);
 
-        // Save to DB
         userRepository.save(user);
     }
 
@@ -59,5 +55,11 @@ public class UserService {
         userRepository.save(user);
     }
 
-
+    // ============= NEW METHOD FOR FORGOT PASSWORD (SIMPLE) =============
+    public void resetPasswordByEmail(String email, String newPassword) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("No account found with that email."));
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+    }
 }
