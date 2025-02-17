@@ -1,15 +1,64 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Course Completion</title>
-    <meta name="_csrf" th:content="${_csrf.token}" />
-    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta charset="UTF-8">
+  <title>IBM SkillsBuild Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Welcome to the Dashboard</h1>
-<p>You are now logged in!</p>
-<a th:href="@{/logout}">Logout</a>
+
+<!-- Dashboard Header -->
+<header class="main-header">
+  <div class="header-content">
+    <h1>IBM SkillsBuild</h1>
+    <nav>
+      <a th:href="@{/profile}">My Profile</a>
+      <a th:href="@{/logout}">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<main class="dashboard-main">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-text">
+      <h2>Empower Your Future</h2>
+      <p>Explore cutting-edge courses in AI, Cloud, Data Science, and more to boost your career!</p>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses-section">
+    <h3>Available Courses</h3>
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
+
+    <!-- Horizontal course row -->
+    <div class="course-row">
+      <div class="course-card" th:each="course : ${courses}">
+        <h4 th:text="${course.name}">Course Name</h4>
+        <p th:text="${course.description}">Course Description</p>
+        <p class="course-meta">
+          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
+          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
+        </p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section">
+    <h3>Continue Your Learning Journey</h3>
+    <p>
+      Earn badges, track progress, and take your skills to the next level. Manage your profile for a personalized experience!
+    </p>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>

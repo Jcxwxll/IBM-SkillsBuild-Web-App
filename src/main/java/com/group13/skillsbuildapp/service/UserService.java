@@ -15,24 +15,49 @@ public class UserService {
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        // You can also autowire a separate bean, but instantiating here is fine
+        // Alternatively, you could @Autowired a passwordEncoder bean from SecurityConfig
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    // Updated to include "name"
-    public void registerUser(String name, String email, String password, String role) {
-        // Optional: Check if user with this email already exists
+
+    public void registerUser(String name, String email, String password) {
+        // Example check for existing user
         Optional<User> existing = userRepository.findByEmail(email);
         if (existing.isPresent()) {
-            throw new RuntimeException("User with email '" + email + "' already exists!");
+            throw new RuntimeException("Email " + email + " is already taken");
         }
 
         String hashedPassword = passwordEncoder.encode(password);
-        User newUser = new User(name, email, hashedPassword, role);
+        User newUser = new User(name, email, hashedPassword, "ROLE_USER");
         userRepository.save(newUser);
     }
+
 
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
+
+    public void updateUserProfile(Long userId, String name,
+                                  String bio, String preferredLearningTopic) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found."));
+
+        // Update fields
+        user.setName(name);
+        user.setBio(bio);
+        user.setPreferredLearningTopic(preferredLearningTopic);
+
+        // Save to DB
+        userRepository.save(user);
+    }
+
+    public void updateUserProfilePictureBlob(Long userId, byte[] pictureBytes) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found."));
+        user.setProfilePicture(pictureBytes);
+        userRepository.save(user);
+    }
+
+
 }

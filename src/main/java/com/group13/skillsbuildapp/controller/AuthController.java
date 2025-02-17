@@ -35,18 +35,18 @@ public class AuthController {
     @PostMapping("/register")
     public String registerUser(@RequestParam String name,
                                @RequestParam String email,
-                               @RequestParam String password, @RequestParam String role) {
+                               @RequestParam String password) {
         // Register a new user with the service
-        userService.registerUser(name, email, password, role);
+        userService.registerUser(name, email, password);
         // After successful registration, redirect to login
         return "redirect:/login";
     }
 
-    @GetMapping("/dashboard")
-    public String showDashboard() {
+    //@GetMapping("/dashboard")
+    //public String showDashboard() {
         // Renders dashboard.html (create it if not already present)
-        return "dashboard";
-    }
+        //return "dashboard";
+    //}
 
     @GetMapping("/forgot-password")
     public String showForgotPasswordPage() {
@@ -54,3 +54,4 @@ public class AuthController {
     }
 
 }
+
