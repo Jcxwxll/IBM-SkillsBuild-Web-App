@@ -8,51 +8,71 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class CourseController {
 
     private final CourseRepository courseRepository;
 
-    // hardcoding search results to 1 of 3 URLs
-    private static final Map<String, String> COURSE_URLS = Map.of(
-            "Artificial Intelligence", "https://academic.ibm.com/a2mt/downloads/artificial_intelligence#/",
-            "IBM Cloud", "https://academic.ibm.com/a2mt/downloads/ibm_cloud#/",
-            "Data Science", "https://academic.ibm.com/a2mt/downloads/data_science#/"
-    );
-
-    // Constructor injection of the repository
     public CourseController(CourseRepository courseRepository) {
         this.courseRepository = courseRepository;
     }
 
     @GetMapping("/dashboard")
     public String showCoursesOnDashboard(Model model) {
-        // Fetch courses from DB
+        // fetching all the courses from the database
         List<Course> courses = courseRepository.findAll();
 
-        // Put them into the model so Thymeleaf can display
-        model.addAttribute("courses", courses);
+        // fetching all unique categories for the course dropdown
+        List<String> categories = courses.stream()
+                .map(Course::getCategory)
+                .distinct()
+                .collect(Collectors.toList());
 
-        // Return the name of the Thymeleaf template (e.g. "dashboard")
+        model.addAttribute("courses", courses);
+        model.addAttribute("categories", categories);
         return "dashboard";
     }
 
     @GetMapping("/search")
-    public String searchCourse(@RequestParam String query, Model model) {
-        // Check if search bar input matches course url
-        String url = COURSE_URLS.get(query);
+    public String searchCourse(
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) String category,
+            Model model) {
 
-        if (url != null) {
-            // links to matched course page
-            return "redirect:" + url;
+        List<Course> filteredCourses;
+
+        if ((query == null || query.isEmpty()) && (category == null || category.isEmpty())) {
+            // no input, so all courses are shown
+            filteredCourses = courseRepository.findAll();
+        } else if (query != null && !query.isEmpty() && (category == null || category.isEmpty())) {
+            // name only search
+            filteredCourses = courseRepository.findByNameContainingIgnoreCase(query);
+        } else if ((query == null || query.isEmpty()) && category != null && !category.isEmpty()) {
+            // category only search
+            filteredCourses = courseRepository.findByCategory(category);
         } else {
-            // redirects to dashboard if no result is foudn
-            List<Course> courses = courseRepository.findAll(); // Keep showing all courses
-            model.addAttribute("courses", courses);
-            model.addAttribute("noResults", true);
-            return "dashboard";
+            // name and category search
+            filteredCourses = courseRepository.findByNameContainingIgnoreCaseAndCategory(query, category);
         }
+
+        // ensures filteredCourses contains unique entries
+        filteredCourses = filteredCourses.stream().distinct().collect(Collectors.toList());
+
+        // ensures that all categories will show in the dropdown no matter what the page is
+        List<String> allCategories = courseRepository.findAll().stream()
+                .map(Course::getCategory)
+                .distinct()
+                .collect(Collectors.toList());
+
+        // if no results found, show "No results"
+        if (filteredCourses.isEmpty()) {
+            model.addAttribute("noResults", true);
+        }
+
+        model.addAttribute("courses", filteredCourses);
+        model.addAttribute("categories", allCategories);
+        return "dashboard";
     }
 }
