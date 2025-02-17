@@ -1,47 +1,82 @@
-/* Background Gradient */
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to bottom, #4A90E2, #142850);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/************************************
+  GLOBAL STYLES
+************************************/
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Login Card */
+html, body {
+    font-family: Arial, sans-serif;
+    background: #142850;
+    color: #fff;
+}
+
+/************************************
+  HEADER (Used on Dashboard)
+************************************/
+.main-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.main-header h1 {
+    font-size: 1.8rem;
+    color: #FFD700;
+}
+.main-header nav a {
+    color: #FFD700;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.main-header nav a:hover {
+    color: #fff;
+}
+
+/************************************
+  LOGIN PAGE STYLES (Original)
+************************************/
 .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
+    height: 100vh; /* Centers vertically */
 }
-
 .login-card {
     background: rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    padding: 30px;
     border-radius: 15px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     text-align: center;
-    width: 350px;
+    width: 400px;
 }
-
-/* Profile Icon */
 .profile-icon {
     font-size: 50px;
     color: white;
 }
-
-/* Headings */
-h2 {
+.login-card h2 {
     color: white;
     font-size: 24px;
     margin-bottom: 20px;
 }
-
-/* Input Fields */
 .input-container {
     display: flex;
     align-items: center;
@@ -50,43 +85,34 @@ h2 {
     padding: 10px;
     margin: 10px 0;
 }
-
 .input-container i {
     color: white;
     margin-right: 10px;
 }
-
 input {
     border: none;
     background: transparent;
     outline: none;
     color: white;
-    font-size: 16px;
+    font-size: 18px;
     width: 100%;
 }
-
 input::placeholder {
     color: rgba(255, 255, 255, 0.7);
 }
-
-/* Extra Options (Remember me & Forgot Password) */
 .extra-options {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
     margin: 10px 0;
 }
-
 .extra-options label {
     color: white;
 }
-
 .extra-options a {
     color: #FFD700;
     text-decoration: none;
 }
-
-/* Login Button */
 .login-btn {
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -98,34 +124,27 @@ input::placeholder {
     cursor: pointer;
     transition: 0.3s;
 }
-
 .login-btn:hover {
     background: rgba(255, 255, 255, 0.4);
 }
-
-/* Register Link */
 .register-link {
     margin-top: 15px;
     font-size: 14px;
     color: white;
 }
-
 .register-link a {
     color: #FFD700;
     text-decoration: none;
 }
-
 .login-buttons {
     display: flex;
     gap: 10px;
     margin: 10px 0;
     justify-content: center;
 }
-
 .forgot-btn {
     background: #D9534F;
 }
-
 .github-btn {
     background: #444;
     margin-top: 10px;
@@ -134,24 +153,23 @@ input::placeholder {
     text-align: center;
 }
 
-/* Container for the profile page */
+/************************************
+  PROFILE PAGE STYLES (Original, Fixed)
+************************************/
 .profile-container {
     max-width: 800px;
-    margin: 40px auto;
+    margin: 100px auto 40px auto; /* Top margin accounts for fixed header */
     background: rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     padding: 20px;
     backdrop-filter: blur(10px);
+    /* Remove any extra background block */
 }
-
-/* Title */
 .profile-container h1 {
     text-align: center;
     margin-bottom: 20px;
-    color: #FFD700; /* example IBM accent color */
+    color: #FFD700;
 }
-
-/* Where success/error messages go */
 .profile-error {
     color: #FF4444;
     margin-bottom: 10px;
@@ -162,26 +180,21 @@ input::placeholder {
     margin-bottom: 10px;
     text-align: center;
 }
-
-/* Two-column layout: left for photo, right for form */
 .profile-content {
     display: flex;
-    flex-wrap: wrap; /* so it doesn't break on small screens */
+    flex-wrap: wrap;
     gap: 20px;
 }
-
 .profile-left {
     flex: 1 1 250px;
     max-width: 300px;
     text-align: center;
 }
-
 .profile-image-container {
     display: flex;
     justify-content: center;
     margin-bottom: 15px;
 }
-
 .profile-image {
     width: 150px;
     height: 150px;
@@ -189,25 +202,21 @@ input::placeholder {
     border-radius: 50%;
     border: 2px solid #FFD700;
 }
-
 .profile-basic-info p {
     margin: 5px 0;
-    color: #ffffff;
+    color: #fff;
 }
-
 .profile-right {
     flex: 1 1 400px;
     max-width: 480px;
 }
-
-/* Form styling */
 .form-group {
     margin-bottom: 15px;
 }
 .form-group label {
     display: block;
     margin-bottom: 5px;
-    color: #ffffff;
+    color: #fff;
 }
 .form-group input[type="text"],
 .form-group input[type="file"],
@@ -218,8 +227,6 @@ input::placeholder {
     border-radius: 4px;
     font-size: 14px;
 }
-
-/* Buttons */
 .btn-save {
     background-color: #054ADA;
     color: #fff;
@@ -231,7 +238,6 @@ input::placeholder {
 .btn-save:hover {
     background-color: #00388d;
 }
-
 .btn-back {
     background-color: rgba(255,255,255,0.2);
     color: white;
@@ -244,383 +250,169 @@ input::placeholder {
     background-color: rgba(255,255,255,0.4);
 }
 
-/* Styling for Header Title */
-header {
-    background-color: #003366;
-    color: white;
-    padding: 20px 0;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-h1 {
-    margin: 0;
-    font-size: 32px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-align: center;
-}
-
-
-main {
-    margin-top: 80px;
-    padding: 20px;
-}
-
-ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-li {
-    margin: 10px 0;
-}
-
-a {
-    text-decoration: none;
-    color: #007bff;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-a:hover {
-    color: #0056b3;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to bottom, #2A4B8D, #1B335A); /* Gradient background */
-    color: white;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-}
-nav {
-    margin-top: 10px;
-}
-
-nav a {
-    color: #4DA6FF;
-    font-weight: bold;
-    text-decoration: none;
-    margin: 0 15px;
-}
-
-nav a:hover {
-    color: #FFCC00;
-}
-
-/* Main Content */
-main {
-    margin-top: 120px; /* Space below fixed header */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.sub-header {
-    background-color: #003366;
-    padding: 15px;
-    font-size: 1.2em;
-    font-weight: bold;
-    text-align: center;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-/* Course List Styling */
-.courses-container {
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 20px;
-    border-radius: 8px;
-    width: 60%;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Ensuring course list appears */
-.course-list {
-    list-style-type: none;
-    padding: 0;
-    margin-top: 20px;
-}
-
-.course-list li {
-    margin: 10px 0;
-}
-
-/* Course links */
-.course-list a {
-    text-decoration: none;
-    color: #FFD700;
-    font-weight: bold;
-    font-size: 18px;
-    display: block;
-    padding: 10px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    transition: 0.3s;
-}
-
-.course-list a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #FF5733;
-}
-
-.course-list a:hover {
-    color: #FF5733;
-}
-
-/* Ensure the text is centered properly */
-p {
-    font-size: 18px;
-    max-width: 80%;
-    margin: auto;
-    text-align: center;
-}
-
-/* Fix for misalignment */
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px; /* Adds space between text blocks */
-}
-
-/* For the container that holds all courses */
-.courses-container {
-    padding: 20px;
-}
-
-/* Grid layout so the cards line up in rows */
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-/* Individual course card */
-.course-card {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 20px;
-    backdrop-filter: blur(8px);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-/* Title */
-.course-card h2 {
-    margin-top: 0;
-    font-size: 20px;
-    color: #FFD700; /* Example accent color */
-}
-
-/* Description */
-.course-card p {
-    margin: 10px 0;
-}
-
-/* Button */
-.course-button {
-    background-color: #054ADA; /* IBM-ish blue */
-    color: #fff;
-    padding: 10px 15px;
-    text-decoration: none;
-    text-align: center;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-}
-
-.course-button:hover {
-    background-color: #00388d;
-}
-
-/* Base Styles */
-body {
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    color: #333;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Header */
-.header {
-    background: #002b5c;
-    color: white;
-    padding: 1rem 0;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.header-content {
+/************************************
+  DASHBOARD PAGE STYLES (Updated)
+************************************/
+.dashboard-main {
+    margin-top: 100px; /* ensure space for fixed header */
     max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 2rem;
-}
-
-.site-title {
-    margin: 0;
-    font-size: 1.5rem;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    margin-left: 2rem;
-    font-weight: 500;
-}
-
-.navbar a:hover {
-    text-decoration: underline;
-}
-
-/* Main Content */
-.main-content {
-    flex: 1;
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 2rem;
-}
-
-/* Boost Your Tech Skills Section */
-.boost-section {
-    background: #f0f4f8;
-    padding: 2rem;
-    border-radius: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 2rem;
     text-align: center;
-    margin-bottom: 3rem;
 }
 
-.boost-section h2 {
-    color: #002b5c;
-    margin: 0 0 1rem 0;
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.hero-text h2 {
     font-size: 2rem;
+    color: #FFD700;
+    margin-bottom: 0.5rem;
+}
+.hero-text p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 1rem;
 }
 
-.boost-section p {
-    color: #555;
-    font-size: 1.1rem;
-    margin: 0;
-}
-
-/* Course Grid */
-.course-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    margin: 2rem 0;
-}
-
-.course-card {
-    flex: 1 1 calc(33.333% - 2rem); /* 3 cards per row */
-    background: white;
-    border-radius: 8px;
+/* Courses Section */
+.courses-section {
+    background: rgba(255,255,255,0.1);
     padding: 1.5rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.courses-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.no-courses-msg {
+    color: #FFD700;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Horizontal Course Row */
+.course-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+.course-row::-webkit-scrollbar {
+    height: 6px;
+}
+.course-row::-webkit-scrollbar-thumb {
+    background-color: rgba(255,215,0,0.7);
+    border-radius: 3px;
+}
+
+/* Course Card */
+.course-card {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 280px;
+    flex: 0 0 auto;
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     transition: transform 0.3s, box-shadow 0.3s;
 }
-
 .course-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
 }
-
-.course-card h3 {
-    margin: 0 0 1rem 0;
-    color: #002b5c;
-    font-size: 1.25rem;
+.course-card h4 {
+    margin-bottom: 0.5rem;
+    color: #FFD700;
+    font-size: 1.2rem;
 }
-
 .course-card p {
-    color: #666;
+    margin-bottom: 0.5rem;
     font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0 0 1.5rem 0;
+    line-height: 1.4;
+    color: #fff;
 }
-
+.course-meta {
+    font-size: 0.85rem;
+    color: #EEE;
+    margin-bottom: 1rem;
+}
 .course-button {
-    display: inline-block;
-    background: #0062ff;
-    color: white;
-    padding: 0.6rem 1.2rem;
+    background-color: #FFD700;
+    color: #142850;
+    padding: 0.5rem 1rem;
     border-radius: 4px;
+    font-weight: 600;
     text-decoration: none;
-    font-size: 0.9rem;
-    transition: background 0.3s;
+    transition: background-color 0.3s;
 }
-
 .course-button:hover {
-    background: #004abc;
+    background-color: #ffc300;
 }
 
-/* Info Section */
+/* Info Section on Dashboard */
 .info-section {
-    background: #f8f9fa;
-    padding: 2rem;
-    border-radius: 8px;
-    margin: 3rem 0;
-    text-align: center;
-}
-
-.info-section h3 {
-    color: #002b5c;
-    margin: 0 0 1rem 0;
-}
-
-.info-section p {
-    color: #555;
-    font-size: 1rem;
-    margin: 0;
-}
-
-/* Footer */
-.footer {
-    background: #002b5c;
-    color: white;
-    text-align: center;
+    background: rgba(255,255,255,0.1);
     padding: 1.5rem;
-    margin-top: auto;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.info-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.info-section p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
 }
 
-/* Responsive Design */
+/************************************
+  FOOTER
+************************************/
+.main-footer {
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+.main-footer p {
+    font-size: 0.9rem;
+    color: #FFD700;
+}
+
+/************************************
+  RESPONSIVE DESIGN
+************************************/
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;
-        gap: 1rem;
         text-align: center;
     }
-
-    .navbar a {
-        margin: 0 1rem;
+    .header-content nav a {
+        margin: 0.5rem;
     }
-
-    .boost-section {
-        padding: 1.5rem;
+    .dashboard-main {
+        padding: 1rem;
     }
-
-    .boost-section h2 {
-        font-size: 1.8rem;
+    .course-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
     }
-
-    .course-grid {
-        flex-direction: column;
-    }
-
     .course-card {
-        flex: 1 1 100%;
+        min-width: 220px;
+        margin: 0 auto;
+    }
+    .hero-text h2 {
+        font-size: 1.6rem;
     }
 }
