@@ -16,17 +16,16 @@ public class CompletionRestController {
         this.repository = repository;
     }
 
-    // record new course completion
     @PostMapping
     public CompletionRecord recordCompletion(@RequestBody CompletionRecord record) {
         record.setCompletionDate(LocalDateTime.now());
         return repository.save(record);
     }
 
-    // retrieve completion history by studentId
-    @GetMapping("/{studentId}")
-    public List<CompletionRecord> getHistory(@PathVariable Long studentId) {
-        return repository.findByStudentId(studentId);
+    // retrieve completion history by username
+    @GetMapping("/{username}")
+    public List<CompletionRecord> getHistory(@PathVariable String username) {
+        return repository.findByUsername(username);
     }
 }
 

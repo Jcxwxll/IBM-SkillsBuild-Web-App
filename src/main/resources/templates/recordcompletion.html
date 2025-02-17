@@ -2,82 +2,55 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Course Completion</title>
+    <title>Record Course Completion</title>
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-    <style>
-        body {
-            font-family: sans-serif;
-            background:#142850;
-            color: #fff;
-            padding: 20px;
-        }
-        form {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
-        input, button {
-            padding: 8px;
-            margin: 5px 0;
-            display: block;
-            width: 100%;
-            border: none;
-            border-radius: 3px;
-        }
-        button {
-            background: #0072c6;
-            color: #fff;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #005fa3;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        li {
-            background: rgba(0, 0, 0, 0.2);
-            margin: 5px 0;
-            padding: 8px;
-            border-radius: 3px;
-        }
-        /* Style for the success message */
-        .success-message {
-            background-color: #dfd;
-            color: #060;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 3px;
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
 </head>
 <body>
-<h1>Record Course Completion</h1>
-<!-- Container for success messages -->
-<div id="message-container"></div>
+<!-- Dashboard Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/profile}">My Profile</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+</header>
 
-<form id="completionForm">
-    <!-- Student ID as a number (9 digits) -->
-    <input type="number" id="studentId" placeholder="Enter 9-digit Student ID" required>
-    <!-- Course ID as a number (5 digits) -->
-    <input type="number" id="courseId" placeholder="Enter 5-digit Course ID" required>
-    <button type="submit">Record Completion</button>
-</form>
+<!-- Main Content -->
+<div class="profile-container">
+    <h1>Record Course Completion</h1>
 
-<div id="history"></div>
+    <!-- Container for success messages -->
+    <div id="message-container"></div>
+
+    <form id="completionForm">
+        <div class="input-container">
+            <input type="email" id="username" placeholder="Enter Username" required>
+        </div>
+        <div class="input-container">
+            <input type="number" id="courseId" placeholder="Enter Course ID" required>
+        </div>
+        <button type="submit" class="course-button">Record Completion</button>
+    </form>
+
+    <!-- Completion History Container -->
+    <section class="completion-history-section">
+        <div id="history"></div>
+    </section>
 
 <script>
-    // Retrieve CSRF token and header name from meta tags
+    // Retrieve CSRF token & header name from meta tags
     const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
     const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
 
     // Handle form submission
     document.getElementById('completionForm').addEventListener('submit', async function(e) {
         e.preventDefault();
-        const studentId = Number(document.getElementById('studentId').value.trim());
+        // Get the username as a string (email)
+        const username = document.getElementById('username').value.trim();
         const courseId = Number(document.getElementById('courseId').value.trim());
 
         const response = await fetch('/completions', {
@@ -86,14 +59,14 @@
                 'Content-Type': 'application/json',
                 [csrfHeader]: csrfToken  // Include the CSRF token header
             },
-            body: JSON.stringify({ studentId, courseId })
+            body: JSON.stringify({ username, courseId })
         });
 
         if (response.ok) {
             // Display success message
             displaySuccessMessage("Course completion recorded successfully!");
-            // Then load the updated history
-            loadHistory(studentId);
+            // Then load the updated history using the username
+            loadHistory(username);
         } else {
             alert('Error recording completion.');
         }
@@ -113,15 +86,18 @@
         }, 3000);
     }
 
-    // Load completion history for a student
-    async function loadHistory(studentId) {
-        const res = await fetch(`/completions/${studentId}`);
+    // Load completion history for a given username
+    // Load completion history for a given username
+    async function loadHistory(username) {
+        const res = await fetch(`/completions/${encodeURIComponent(username)}`);
         if (res.ok) {
             const data = await res.json();
             let html = '<h2>Your Completion History</h2><ul>';
             data.forEach(item => {
+                // Use the course name from the nested course object
+                const courseName = item.course ? item.course.name : 'Unknown Course';
                 const date = new Date(item.completionDate).toLocaleString();
-                html += `<li>Course ${item.courseId} - Completed on ${date}</li>`;
+                html += `<li>${courseName} - Completed on ${date}</li>`;
             });
             html += '</ul>';
             document.getElementById('history').innerHTML = html;
@@ -129,6 +105,7 @@
             document.getElementById('history').innerHTML = '<p>Error loading history.</p>';
         }
     }
+
 </script>
 </body>
 </html>

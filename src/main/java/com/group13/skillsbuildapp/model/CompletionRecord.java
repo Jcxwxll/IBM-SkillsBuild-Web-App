@@ -11,27 +11,29 @@ public class CompletionRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "completion_date")
-    private LocalDateTime completionDate;
-
-    // course ID as a 5 digit number
     @Column(name = "course_id")
     private Integer courseId;
 
-    // student ID as a 9 digit number
-    @Column(name = "student_id")
-    private Long studentId;
+    @Column(name = "username")
+    private String username;
+
+    @Column(name = "completion_date")
+    private LocalDateTime completionDate;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "course_id", referencedColumnName = "id", insertable = false, updatable = false)
+    private Course course;
 
     public CompletionRecord() {
     }
 
-    public CompletionRecord(Long studentId, Integer courseId, LocalDateTime completionDate) {
-        this.studentId = studentId;
+    public CompletionRecord(String username, Integer courseId, LocalDateTime completionDate) {
+        this.username = username;
         this.courseId = courseId;
         this.completionDate = completionDate;
     }
 
-    // getters & setters
+    // getters and setters
 
     public Long getId() {
         return id;
@@ -53,11 +55,20 @@ public class CompletionRecord {
         this.courseId = courseId;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public String getUsername() {
+        return username;
     }
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
     }
 }
+
