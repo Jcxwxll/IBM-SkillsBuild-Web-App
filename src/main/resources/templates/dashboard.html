@@ -16,6 +16,13 @@
       <a th:href="@{/logout}">Logout</a>
     </nav>
   </div>
+  <!-- Search Bar -->
+  <section class="search-section">
+    <form th:action="@{/search}" method="get">
+      <input type="text" name="query" placeholder="Search" required>
+      <button type="submit">Search</button>
+    </form>
+  </section>
 </header>
 
 <main class="dashboard-main">
