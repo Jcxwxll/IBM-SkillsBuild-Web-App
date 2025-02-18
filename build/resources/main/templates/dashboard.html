@@ -59,6 +59,7 @@
         <h4 th:text="${course.name}">Course Name</h4>
         <p th:text="${course.description}">Course Description</p>
         <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
           <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
           <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
         </p>
