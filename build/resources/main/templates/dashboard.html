@@ -13,7 +13,10 @@
     <h1>IBM SkillsBuild</h1>
     <nav>
       <a th:href="@{/profile}">My Profile</a>
-      <a th:href="@{/logout}">Logout</a>
+      <!-- Logout now uses a form with POST -->
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
     </nav>
   </div>
 
