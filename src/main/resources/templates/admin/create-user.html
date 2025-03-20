@@ -1,0 +1,22 @@
+<!-- src/main/resources/templates/admin/create-user.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Create New User</title>
+</head>
+<body>
+<h2>Create New User</h2>
+<form th:action="@{/admin/users}" method="post" th:object="${user}">
+  <label>Email: <input type="text" th:field="*{email}" /></label><br><br>
+  <label>Password: <input type="password" th:field="*{password}" /></label><br><br>
+  <label>Role:
+    <select th:field="*{role}">
+      <option value="USER">USER</option>
+      <option value="ADMIN">ADMIN</option>
+    </select>
+  </label><br><br>
+  <button type="submit">Create User</button>
+</form>
+</body>
+</html>
