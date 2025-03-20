@@ -11,12 +11,21 @@
 <header class="main-header">
   <div class="header-content">
     <h1>IBM SkillsBuild</h1>
-    <nav>
-      <a th:href="@{/profile}">My Profile</a>
-      <!-- Logout now uses a form with POST -->
-      <form th:action="@{/logout}" method="post" class="logout-form">
+    <nav class="nav-bar">
+      <!-- Profile link -->
+      <a th:href="@{/profile}" class="nav-link">My Profile</a>
+
+      <!-- Logout form (POST) -->
+      <form th:action="@{/logout}" method="post" class="logout-form nav-item">
         <button type="submit" class="logout-btn">Logout</button>
       </form>
+
+      <!-- Admin-only link -->
+      <div th:if="${#authentication.principal.role == 'ADMIN'}" class="nav-item">
+        <a th:href="@{/admin/users}" class="nav-link admin-link">
+          Dev Tools
+        </a>
+      </div>
     </nav>
   </div>
 
