@@ -2,10 +2,14 @@ package com.group13.skillsbuildapp.controller;
 
 import com.group13.skillsbuildapp.model.Course;
 import com.group13.skillsbuildapp.repository.CourseRepository;
+import com.group13.skillsbuildapp.repository.CompletionRecordRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,25 +17,34 @@ import java.util.stream.Collectors;
 public class CourseController {
 
     private final CourseRepository courseRepository;
+    private final CompletionRecordRepository completionRecordRepository;
 
-    public CourseController(CourseRepository courseRepository) {
+    public CourseController(CourseRepository courseRepository,
+                            CompletionRecordRepository completionRecordRepository) {
         this.courseRepository = courseRepository;
+        this.completionRecordRepository = completionRecordRepository;
     }
 
     @GetMapping("/dashboard")
     public String showCoursesOnDashboard(Model model) {
-        // fetching all the courses from the database
+        // 1) Fetch all courses for the main "Available Courses" section
         List<Course> courses = courseRepository.findAll();
 
-        // fetching all unique categories for the course dropdown
-        List<String> categories = courses.stream()   // converts list of courses into individual elements
-                .map(Course::getCategory)   // fetches category attribute from the course entity
-                .distinct()   // ensures that these categories are distinct
-                .collect(Collectors.toList());   // converts the elements back into its original list format
+        // 2) Fetch unique categories for the search dropdown
+        List<String> categories = courses.stream()
+                .map(Course::getCategory)
+                .distinct()
+                .collect(Collectors.toList());
 
-        // adding courses and categories to the model
+        // 3) Fetch the top 3 most popular courses
+        Page<Course> popularCoursesPage = completionRecordRepository.findMostPopularCourses(PageRequest.of(0, 3));
+        List<Course> popularCourses = popularCoursesPage.getContent();
+
+        // 4) Add everything to the model
         model.addAttribute("courses", courses);
         model.addAttribute("categories", categories);
+        model.addAttribute("popularCourses", popularCourses);
+
         return "dashboard";
     }
 
@@ -44,29 +57,29 @@ public class CourseController {
         List<Course> filteredCourses;
 
         if ((query == null || query.isEmpty()) && (category == null || category.isEmpty())) {
-            // no input, so all courses are shown
+            // No search/filter => all courses
             filteredCourses = courseRepository.findAll();
         } else if (query != null && !query.isEmpty() && (category == null || category.isEmpty())) {
-            // name only search
+            // Name-only search
             filteredCourses = courseRepository.findByNameContainingIgnoreCase(query);
         } else if ((query == null || query.isEmpty()) && category != null && !category.isEmpty()) {
-            // category only search
+            // Category-only search
             filteredCourses = courseRepository.findByCategory(category);
         } else {
-            // name and category search
+            // Name + category search
             filteredCourses = courseRepository.findByNameContainingIgnoreCaseAndCategory(query, category);
         }
 
-        // ensures filteredCourses contains unique entries
+        // Ensure distinct entries
         filteredCourses = filteredCourses.stream().distinct().collect(Collectors.toList());
 
-        // ensures that all categories will show in the dropdown no matter what the page is
+        // Always load all categories for the dropdown
         List<String> allCategories = courseRepository.findAll().stream()
                 .map(Course::getCategory)
                 .distinct()
                 .collect(Collectors.toList());
 
-        // if no results found, show "No results"
+        // If no results, display a "No results" message in the template
         if (filteredCourses.isEmpty()) {
             model.addAttribute("noResults", true);
         }

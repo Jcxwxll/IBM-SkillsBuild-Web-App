@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <title>IBM SkillsBuild Dashboard</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
+
+  <!-- CSRF meta tags (if using Spring Security default CSRF) -->
+  <meta name="_csrf" th:content="${_csrf.token}" />
+  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 </head>
 <body>
 
@@ -13,7 +17,7 @@
     <h1>IBM SkillsBuild</h1>
     <nav>
       <a th:href="@{/profile}">My Profile</a>
-      <!-- Logout now uses a form with POST -->
+      <!-- Logout form -->
       <form th:action="@{/logout}" method="post" class="logout-form">
         <button type="submit" class="logout-btn">Logout</button>
       </form>
@@ -23,17 +27,14 @@
   <!-- Search Bar -->
   <section class="search-section">
     <form th:action="@{/search}" method="get">
-      <!-- Text Search -->
       <input type="text" name="query" placeholder="Search">
-
-      <!-- Filter Dropdown -->
       <select name="category">
         <option value="">All categories</option>
-        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+        <option th:each="cat : ${categories}"
+                th:value="${cat}"
+                th:text="${cat}"
                 th:selected="${param.category == cat}"></option>
       </select>
-
-      <!-- Submit Button -->
       <button type="submit">Search</button>
     </form>
   </section>
@@ -53,9 +54,27 @@
     <h3>Available Courses</h3>
     <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
 
-    <!-- Horizontal course row -->
     <div class="course-row">
       <div class="course-card" th:each="course : ${courses}">
+        <h4 th:text="${course.name}">Course Name</h4>
+        <p th:text="${course.description}">Course Description</p>
+        <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
+          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
+          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
+        </p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- (Optional) Most Popular Courses Section -->
+  <section class="courses-section">
+    <h3>Most Popular Courses</h3>
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(popularCourses)}">No popular courses found.</p>
+
+    <div class="course-row">
+      <div class="course-card" th:each="course : ${popularCourses}">
         <h4 th:text="${course.name}">Course Name</h4>
         <p th:text="${course.description}">Course Description</p>
         <p class="course-meta">
@@ -81,12 +100,148 @@
     <h3>Record Completion of a Course Here!</h3>
     <a th:href="@{/recordcompletion}" class="course-button">Record Completion</a>
   </section>
+
+  <!-- NEW: Comment & Rating Section at the bottom -->
+  <section class="courses-section">
+    <h3>Leave a Comment & Rating</h3>
+    <!-- Input row: Course ID, clickable stars, comment, and submit -->
+    <div class="comment-input-row" style="display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center;">
+      <!-- Course ID -->
+      <input type="number" id="commentCourseId" placeholder="Course ID" style="width: 80px;" />
+
+      <!-- Star Rating (5 clickable stars) -->
+      <div id="starRating">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+
+      <!-- Comment text -->
+      <input type="text" id="commentText" placeholder="Your comment..." style="flex:1;" />
+
+      <!-- Submit button -->
+      <button id="submitCommentBtn" class="course-button">Submit</button>
+    </div>
+
+    <!-- Display new comments here -->
+    <div id="commentsContainer">
+      <!-- We’ll prepend new comments here as they come in. -->
+    </div>
+  </section>
+
 </main>
 
 <!-- Footer -->
 <footer class="main-footer">
   <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
 </footer>
+
+<!-- JavaScript for star rating & comment submission -->
+<script>
+  // CSRF info from meta tags (if using Spring Security’s default CSRF)
+  const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+  const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
+  let selectedRating = 0;
+  const stars = document.querySelectorAll('#starRating .star');
+
+  // 1) Handle star clicks
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      selectedRating = parseInt(this.getAttribute('data-value'));
+      // Highlight all stars <= selectedRating
+      stars.forEach(s => {
+        const val = parseInt(s.getAttribute('data-value'));
+        if (val <= selectedRating) {
+          s.classList.add('selected');
+        } else {
+          s.classList.remove('selected');
+        }
+      });
+    });
+  });
+
+  // 2) Handle "Submit Comment" button
+  document.getElementById('submitCommentBtn').addEventListener('click', async () => {
+    const courseId = document.getElementById('commentCourseId').value.trim();
+    const text = document.getElementById('commentText').value.trim();
+
+    if (!courseId || selectedRating === 0 || !text) {
+      alert('Please enter a Course ID, select a rating, and type a comment.');
+      return;
+    }
+
+    // Hard-coded userEmail for example; ideally fetch from session or pass from server
+    const userEmail = 'student@example.com';
+
+    // POST /comments with JSON body
+    const response = await fetch('/comments', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        [csrfHeader]: csrfToken
+      },
+      body: JSON.stringify({
+        courseId: parseInt(courseId),
+        userEmail: userEmail,
+        rating: selectedRating,
+        text: text
+      })
+    });
+
+    if (response.ok) {
+      const savedComment = await response.json();
+      // Add it to the DOM
+      addCommentToDOM(savedComment);
+
+      // Clear form
+      document.getElementById('commentCourseId').value = '';
+      document.getElementById('commentText').value = '';
+      selectedRating = 0;
+      stars.forEach(s => s.classList.remove('selected'));
+    } else {
+      alert('Error saving comment.');
+    }
+  });
+
+  // 3) Add new comment to the page
+  function addCommentToDOM(comment) {
+    const container = document.getElementById('commentsContainer');
+
+    const div = document.createElement('div');
+    div.classList.add('single-comment');
+    div.style.border = '1px solid rgba(255,255,255,0.2)';
+    div.style.padding = '0.5rem';
+    div.style.marginBottom = '0.5rem';
+
+    // Format date/time if desired
+    const dateStr = new Date(comment.createdAt).toLocaleString();
+
+    div.innerHTML = `
+      <p><strong>Course ID:</strong> ${comment.courseId}</p>
+      <p><strong>Rating:</strong> ${comment.rating} stars</p>
+      <p>${comment.text}</p>
+      <small>by ${comment.userEmail} on ${dateStr}</small>
+    `;
+    // Prepend so newest comment is on top
+    container.prepend(div);
+  }
+</script>
+
+<!-- Optional CSS for star styling -->
+<style>
+  .star {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #ccc; /* default star color */
+    transition: color 0.2s;
+  }
+  .star.selected {
+    color: gold; /* highlight selected star(s) in gold */
+  }
+</style>
 
 </body>
 </html>
