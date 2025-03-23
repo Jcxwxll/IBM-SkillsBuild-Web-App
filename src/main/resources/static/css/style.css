@@ -481,6 +481,72 @@ input::placeholder {
 }
 
 /************************************
+  GLOBAL LEADERBOARD BUTTON
+************************************/
+.global-leaderboard-btn {
+    margin-left: 1rem;
+    font-weight: 600;
+}
+
+/************************************
+  GLOBAL LEADERBOARD PAGE STYLES
+************************************/
+.global-leaderboard-main {
+    margin-top: 100px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.global-leaderboard-section h2 {
+    color: #FFD700;
+    margin-bottom: 1.5rem;
+}
+
+.global-leaderboard-entry {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Styling for the leaderboard rank */
+.leaderboard-rank {
+    margin-right: 1rem;
+    font-weight: bold;
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+
+.global-leaderboard-entry .user-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+
+.global-leaderboard-entry .course-count {
+    font-size: 1rem;
+}
+
+/************************************
+  RESPONSIVE DESIGN
+************************************/
+@media (max-width: 768px) {
+    .global-leaderboard-main {
+        padding: 1rem;
+    }
+    .global-leaderboard-entry {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/************************************
   FOOTER
 ************************************/
 .main-footer {
@@ -520,4 +586,3 @@ input::placeholder {
         font-size: 1.6rem;
     }
 }
-

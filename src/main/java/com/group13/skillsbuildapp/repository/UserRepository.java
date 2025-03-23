@@ -17,5 +17,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
             "FROM User u LEFT JOIN CompletionRecord cr ON u.email = cr.username " +
             "GROUP BY u.id, u.name " +
             "ORDER BY COUNT(cr.completionDate) DESC")
-    List<GlobalLeaderboard> findLeaderboard();
+    List<GlobalLeaderboard> findGlobalLeaderboard();
 }

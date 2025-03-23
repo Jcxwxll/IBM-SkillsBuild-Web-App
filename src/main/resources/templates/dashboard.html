@@ -13,6 +13,8 @@
     <h1>IBM SkillsBuild</h1>
     <nav>
       <a th:href="@{/profile}">My Profile</a>
+      <!-- Global Leaderboard Button -->
+      <a th:href="@{/globalleaderboard}" class="global-leaderboard-btn">Global Leaderboard</a>
       <!-- Logout now uses a form with POST -->
       <form th:action="@{/logout}" method="post" class="logout-form">
         <button type="submit" class="logout-btn">Logout</button>

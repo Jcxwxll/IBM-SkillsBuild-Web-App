@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Global Leaderboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Dashboard Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/profile}">My Profile</a>
+            <a th:href="@{/globalleaderboard}" class="global-leaderboard-btn">Global Leaderboard</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <form th:action="@{/search}" method="get">
+            <input type="text" name="query" placeholder="Search">
+            <select name="category">
+                <option value="">All categories</option>
+                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                        th:selected="${param.category == cat}"></option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+</header>
+
+<!-- Global Leaderboard -->
+<main class="global-leaderboard-main">
+    <section class="global-leaderboard-section">
+        <h2>Global Leaderboard</h2>
+        <div id="global-leaderboard-container">
+
+            <!-- Dynamically displays each user, number of courses that they've completed
+                 and where they rank in the leaderboard -->
+            <div class="global-leaderboard-entry"
+                 th:each="entry, iterStat : ${globalleaderboard}">
+                <!-- Position on the leaderboard -->
+                <span class="leaderboard-rank" th:text="${iterStat.count}">1</span>
+
+                <!-- User's name -->
+                <span class="user-name" th:text="${entry.name}">User</span>
+
+                <!-- Number of courses completed -->
+                <span class="course-count">
+                    Courses Completed: <span th:text="${entry.courseCount}">0</span>
+                </span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

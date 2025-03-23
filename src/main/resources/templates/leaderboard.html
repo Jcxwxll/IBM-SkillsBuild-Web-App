@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Global Leaderboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header>
+    <h1>Global Leaderboard</h1>
+</header>
+
+<main>
+    <section>
+        <ul>
+            <!-- Looping through all users and number of courses that they've
+                 completed -->
+            <li th:each="entry : ${globalleaderboard}">
+                <span th:text="${entry.name}">User Name</span>:
+                <span th:text="${entry.courseCount}">0</span> completions
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 IBM SkillsBuild</p>
+</footer>
+</body>
+</html>
