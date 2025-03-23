@@ -5,6 +5,7 @@
     <title>Record Course Completion</title>
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <!-- Main stylesheet -->
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -13,24 +14,26 @@
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
         <nav>
+            <!--basic navigation -->
+
             <a th:href="@{/profile}">My Profile</a>
             <a th:href="@{/logout}">Logout</a>
         </nav>
     </div>
 </header>
-
+<!-- container for form + course history -->
 <div class="profile-container record-completion-section">
     <h3>Record Course Completion</h3>
     <p>Fill out the form below to log your course progress.</p>
-
+    <!--box for save/error messages -->
     <div id="msgBox"></div>
-
+    <!--form to record course -->
     <form id="courseForm">
         <input type="email" id="emailField" placeholder="Enter Email">
         <input type="number" id="courseField" placeholder="Enter Course ID">
         <button class="course-button">Record Completion</button>
     </form>
-
+    <!-- shows previous course completions -->
     <section class="completion-history-section">
         <h2>Your Completion History</h2>
         <div id="historyContainer"></div>
@@ -46,24 +49,26 @@
 
     const form = document.getElementById('courseForm');
     const feedback = document.getElementById('msgBox');
-
+    // handles form submission
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
         const email = document.getElementById('emailField').value.trim();
         const courseId = document.getElementById('courseField').value.trim();
 
+        // validation
         if (!email || !courseId) {
             feedback.textContent = 'Missing email or course ID.';
             feedback.style.color = 'red';
             return;
         }
 
+        // request payload
         const payload = {
             username: email,
             courseId: parseInt(courseId) || 0
         };
-
+        // sends POST request to backend
         fetch('/completions', {
             method: 'POST',
             headers: {
@@ -75,8 +80,8 @@
             if (res.ok) {
                 feedback.textContent = 'Saved!';
                 feedback.style.color = 'lime';
-                loadHistory(email);
-                form.reset();
+                loadHistory(email); // load history
+                form.reset(); //clears form
             } else {
                 feedback.textContent = 'Something went wrong.';
                 feedback.style.color = 'orangered';
@@ -87,6 +92,7 @@
         });
     });
 
+    //fetch users course history
     function loadHistory(userEmail) {
         fetch(`/completions/${encodeURIComponent(userEmail)}`)
             .then(r => r.ok ? r.json() : Promise.reject(r.status))
