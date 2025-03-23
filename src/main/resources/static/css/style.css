@@ -389,7 +389,6 @@ input::placeholder {
     margin: 0 auto;
     line-height: 1.6;
 }
-
 .record-completion-section {
     background: rgba(255,255,255,0.1);
     padding: 1.5rem;
@@ -403,6 +402,7 @@ input::placeholder {
 .record-completion-section p {
     margin-bottom: 1rem;
 }
+
 .record-completion-section h3 {
     color: #FFD700;
     margin-bottom: 1rem;
@@ -411,33 +411,78 @@ input::placeholder {
 /************************************
   RECORD COMPLETION PAGE
 ************************************/
+.share-buttons {
+    display: inline-block;
+    margin-left: 0.5rem;
+}
 
-.completion-history-section {
-    background: rgba(255,255,255,0.1);
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    margin-top: 2rem; /* spacing above the history section */
-    /* Remove overall text-align if it affects children */
+
+.share-buttons .share-icon img {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    transition: opacity 0.3s;
+}
+
+.share-buttons .share-icon img:hover {
+    opacity: 0.8;
+}
+
+.profile-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.profile-container input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #3b4a61;
+    color: white;
+}
+
+.course-button {
+    background-color: #FFD700;
+    color: #000;
+    padding: 0.6rem 1.2rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.course-button:hover {
+    background-color: #e6c200;
+}
+
+#message-container {
+    margin: 1rem 0;
+    color: lime;
 }
 
 .completion-history-section h2 {
-    text-align: center;
-    color: #FFD700;
+    margin-top: 2rem;
     margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: white;
 }
 
 .completion-history-section ul {
-    text-align: left;
-    list-style-type: disc; /* or desired style */
-    padding-left: 1rem;
-    margin: 0; /* adjust as needed */
+    padding-left: 1.2rem;
 }
 
 .completion-history-section li {
-    margin-bottom: 0.5rem;
-    /* additional styling as needed */
+    margin-bottom: 0.6rem;
+    color: white;
 }
+
 
 
 /************************************
