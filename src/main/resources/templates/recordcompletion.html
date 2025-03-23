@@ -5,10 +5,10 @@
     <title>Record Course Completion</title>
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-    <link rel="stylesheet" type="text/css" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<!-- Dashboard Header -->
+
 <header class="main-header">
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
@@ -19,93 +19,119 @@
     </div>
 </header>
 
-<!-- Main Content -->
-<div class="profile-container">
-    <h1>Record Course Completion</h1>
+<div class="profile-container record-completion-section">
+    <h3>Record Course Completion</h3>
+    <p>Fill out the form below to log your course progress.</p>
 
-    <!-- Container for success messages -->
-    <div id="message-container"></div>
+    <div id="msgBox"></div>
 
-    <form id="completionForm">
-        <div class="input-container">
-            <input type="email" id="username" placeholder="Enter Email" required>
-        </div>
-        <div class="input-container">
-            <input type="number" id="courseId" placeholder="Enter Course ID" required>
-        </div>
-        <button type="submit" class="course-button">Record Completion</button>
+    <form id="courseForm">
+        <input type="email" id="emailField" placeholder="Enter Email">
+        <input type="number" id="courseField" placeholder="Enter Course ID">
+        <button class="course-button">Record Completion</button>
     </form>
 
-    <!-- Completion History Container -->
     <section class="completion-history-section">
-        <div id="history"></div>
+        <h2>Your Completion History</h2>
+        <div id="historyContainer"></div>
     </section>
+</div>
 
 <script>
-    // Retrieve CSRF token & header name from meta tags
-    const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
-    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+    // basic CSRF setup
+    const csrf = {
+        token: document.querySelector('meta[name="_csrf"]').content,
+        header: document.querySelector('meta[name="_csrf_header"]').content
+    };
 
-    // Handle form submission
-    document.getElementById('completionForm').addEventListener('submit', async function(e) {
+    const form = document.getElementById('courseForm');
+    const feedback = document.getElementById('msgBox');
+
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
-        // Get the username as a string (email)
-        const username = document.getElementById('username').value.trim();
-        const courseId = Number(document.getElementById('courseId').value.trim());
 
-        const response = await fetch('/completions', {
+        const email = document.getElementById('emailField').value.trim();
+        const courseId = document.getElementById('courseField').value.trim();
+
+        if (!email || !courseId) {
+            feedback.textContent = 'Missing email or course ID.';
+            feedback.style.color = 'red';
+            return;
+        }
+
+        const payload = {
+            username: email,
+            courseId: parseInt(courseId) || 0
+        };
+
+        fetch('/completions', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                [csrfHeader]: csrfToken  // Include the CSRF token header
+                [csrf.header]: csrf.token
             },
-            body: JSON.stringify({ username, courseId })
+            body: JSON.stringify(payload)
+        }).then(res => {
+            if (res.ok) {
+                feedback.textContent = 'Saved!';
+                feedback.style.color = 'lime';
+                loadHistory(email);
+                form.reset();
+            } else {
+                feedback.textContent = 'Something went wrong.';
+                feedback.style.color = 'orangered';
+            }
+        }).catch(err => {
+            console.log('POST error:', err);
+            feedback.textContent = 'Could not connect.';
         });
-
-        if (response.ok) {
-            // Display success message
-            displaySuccessMessage("Course completion recorded successfully!");
-            // Then load the updated history using the username
-            loadHistory(username);
-        } else {
-            alert('Error recording completion.');
-        }
     });
 
-    // Function to display a success message
-    function displaySuccessMessage(message) {
-        const messageContainer = document.getElementById('message-container');
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'success-message';
-        msgDiv.textContent = message;
-        messageContainer.appendChild(msgDiv);
+    function loadHistory(userEmail) {
+        fetch(`/completions/${encodeURIComponent(userEmail)}`)
+            .then(r => r.ok ? r.json() : Promise.reject(r.status))
+            .then(list => {
+                const container = document.getElementById('historyContainer');
+                if (!list || list.length === 0) {
+                    container.innerHTML = '<p>No completions found.</p>';
+                    return;
+                }
 
-        // Remove the message after 3 seconds
-        setTimeout(() => {
-            msgDiv.remove();
-        }, 3000);
-    }
+                let html = '<ul>';
+                for (let i = 0; i < list.length; i++) {
+                    const item = list[i];
+                    const title = (item.course?.name || '(Unnamed)').trim();
+                    const time = new Date(item.completionDate).toLocaleString();
+                    const shareMsg = `I just completed ${title} on IBM SkillsBuild!`;
+                    const encoded = encodeURIComponent(shareMsg);
+                    const url = encodeURIComponent("https://skillsbuild.org");
 
-    // Load completion history for a given username
-    // Load completion history for a given username
-    async function loadHistory(username) {
-        const res = await fetch(`/completions/${encodeURIComponent(username)}`);
-        if (res.ok) {
-            const data = await res.json();
-            let html = '<h2>Your Completion History</h2><ul>';
-            data.forEach(item => {
-                // Use the course name from the nested course object
-                const courseName = item.course ? item.course.name : 'Unknown Course';
-                const date = new Date(item.completionDate).toLocaleString();
-                html += `<li>${courseName} - Completed on ${date}</li>`;
+                    html += `<li>
+                              ${title} - Completed on ${time}
+                              <div class="share-buttons">
+                                <a href="https://twitter.com/intent/tweet?text=${encoded}" target="_blank" class="share-icon">
+                                  <img src="/img/x.png" alt="X Logo" title="Share on X">
+                                </a>
+                                <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}" target="_blank" class="share-icon">
+                                  <img src="/img/linkedin.png" alt="LinkedIn Logo" title="Share on LinkedIn">
+                                </a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${encoded}" target="_blank" class="share-icon">
+                                  <img src="/img/facebook.png" alt="Facebook Logo" title="Share on Facebook">
+                                </a>
+                              </div>
+                            </li>
+`;
+                }
+
+                html += '</ul>';
+                container.innerHTML = html;
+            })
+            .catch(err => {
+                console.warn('Error loading history:', err);
+                document.getElementById('historyContainer').innerHTML = '<p>History unavailable.</p>';
             });
-            html += '</ul>';
-            document.getElementById('history').innerHTML = html;
-        } else {
-            document.getElementById('history').innerHTML = '<p>Error loading history.</p>';
-        }
     }
-
 </script>
+
 </body>
 </html>
