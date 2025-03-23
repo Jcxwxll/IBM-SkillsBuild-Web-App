@@ -15,13 +15,12 @@ public class GlobalLeaderboard {
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
+
     public long getCourseCount() {
         return courseCount;
-    }
-    public void setCourseCount(long courseCount) {
-        this.courseCount = courseCount;
     }
 }

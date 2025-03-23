@@ -10,12 +10,13 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
-    Optional<User> findByResetToken(String resetToken);
 
-    // this query lists all users and how many courses each user has completed
+    // lists all users and how many courses each user has completed
     @Query("SELECT new com.group13.skillsbuildapp.dto.GlobalLeaderboard(u.name, COUNT(cr.completionDate)) " +
             "FROM User u LEFT JOIN CompletionRecord cr ON u.email = cr.username " +
             "GROUP BY u.id, u.name " +
             "ORDER BY COUNT(cr.completionDate) DESC")
+
+    // makes this query into a function that can be reused throughout the code
     List<GlobalLeaderboard> findGlobalLeaderboard();
 }

@@ -533,9 +533,6 @@ input::placeholder {
     font-size: 1rem;
 }
 
-/************************************
-  RESPONSIVE DESIGN
-************************************/
 @media (max-width: 768px) {
     .global-leaderboard-main {
         padding: 1rem;
@@ -544,6 +541,30 @@ input::placeholder {
         flex-direction: column;
         text-align: center;
     }
+}
+
+/************************************
+  PAGE NAVIGATION
+************************************/
+.page-nav-controls {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.page-nav-controls a {
+    background: #FFD700;
+    color: #142850;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.page-nav-controls a:hover {
+    background-color: #ffc300;
 }
 
 /************************************

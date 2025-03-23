@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Global Leaderboard</title>
+    <title>Global Leaderboard - IBM SkillsBuild</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -26,7 +26,9 @@
             <input type="text" name="query" placeholder="Search">
             <select name="category">
                 <option value="">All categories</option>
-                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                <option th:each="cat : ${categories}"
+                        th:value="${cat}"
+                        th:text="${cat}"
                         th:selected="${param.category == cat}"></option>
             </select>
             <button type="submit">Search</button>
@@ -34,27 +36,51 @@
     </section>
 </header>
 
-<!-- Global Leaderboard -->
+<!-- Global Leaderboard Main Content -->
 <main class="global-leaderboard-main">
     <section class="global-leaderboard-section">
         <h2>Global Leaderboard</h2>
-        <div id="global-leaderboard-container">
 
-            <!-- Dynamically displays each user, number of courses that they've completed
-                 and where they rank in the leaderboard -->
+        <!-- Container for the current page of leaderboard entries -->
+        <div id="global-leaderboard-container">
+            <!--
+               Iterates over the global leaderboard list and displays each user's rank
+               on this page
+            -->
             <div class="global-leaderboard-entry"
                  th:each="entry, iterStat : ${globalleaderboard}">
-                <!-- Position on the leaderboard -->
-                <span class="leaderboard-rank" th:text="${iterStat.count}">1</span>
+                <!-- Displays the position on the page the user is currently on page -->
+                <span class="leaderboard-rank" th:text="${(currentPage * 10) + iterStat.count}">1</span>
 
                 <!-- User's name -->
-                <span class="user-name" th:text="${entry.name}">User</span>
+                <span class="user-name" th:text="${entry.name}">User Name</span>
 
                 <!-- Number of courses completed -->
                 <span class="course-count">
                     Courses Completed: <span th:text="${entry.courseCount}">0</span>
                 </span>
             </div>
+        </div>
+
+        <!-- Page navigation -->
+        <div class="page-nav-controls">
+            <!-- Only show "Previous" if currentPage > 0 -->
+            <a th:if="${currentPage > 0}"
+               th:href="@{/globalleaderboard(page=${currentPage - 1})}">
+                Previous
+            </a>
+
+            <!-- Page indicator -->
+            <span>
+                Page <span th:text="${currentPage + 1}">1</span> of
+                <span th:text="${totalPages}">1</span>
+            </span>
+
+            <!-- Only shows next page when necessary -->
+            <a th:if="${currentPage + 1 < totalPages}"
+               th:href="@{/globalleaderboard(page=${currentPage + 1})}">
+                Next
+            </a>
         </div>
     </section>
 </main>
