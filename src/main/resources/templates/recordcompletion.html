@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Course Completion</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+</head>
+<body>
+<!-- Dashboard Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/profile}">My Profile</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="profile-container">
+    <h1>Record Course Completion</h1>
+
+    <!-- Container for success messages -->
+    <div id="message-container"></div>
+
+    <form id="completionForm">
+        <div class="input-container">
+            <input type="email" id="username" placeholder="Enter Email" required>
+        </div>
+        <div class="input-container">
+            <input type="number" id="courseId" placeholder="Enter Course ID" required>
+        </div>
+        <button type="submit" class="course-button">Record Completion</button>
+    </form>
+
+    <!-- Completion History Container -->
+    <section class="completion-history-section">
+        <div id="history"></div>
+    </section>
+
+<script>
+    // Retrieve CSRF token & header name from meta tags
+    const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
+    // Handle form submission
+    document.getElementById('completionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        // Get the username as a string (email)
+        const username = document.getElementById('username').value.trim();
+        const courseId = Number(document.getElementById('courseId').value.trim());
+
+        const response = await fetch('/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                [csrfHeader]: csrfToken  // Include the CSRF token header
+            },
+            body: JSON.stringify({ username, courseId })
+        });
+
+        if (response.ok) {
+            // Display success message
+            displaySuccessMessage("Course completion recorded successfully!");
+            // Then load the updated history using the username
+            loadHistory(username);
+        } else {
+            alert('Error recording completion.');
+        }
+    });
+
+    // Function to display a success message
+    function displaySuccessMessage(message) {
+        const messageContainer = document.getElementById('message-container');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'success-message';
+        msgDiv.textContent = message;
+        messageContainer.appendChild(msgDiv);
+
+        // Remove the message after 3 seconds
+        setTimeout(() => {
+            msgDiv.remove();
+        }, 3000);
+    }
+
+    // Load completion history for a given username
+    // Load completion history for a given username
+    async function loadHistory(username) {
+        const res = await fetch(`/completions/${encodeURIComponent(username)}`);
+        if (res.ok) {
+            const data = await res.json();
+            let html = '<h2>Your Completion History</h2><ul>';
+            data.forEach(item => {
+                // Use the course name from the nested course object
+                const courseName = item.course ? item.course.name : 'Unknown Course';
+                const date = new Date(item.completionDate).toLocaleString();
+                html += `<li>${courseName} - Completed on ${date}</li>`;
+            });
+            html += '</ul>';
+            document.getElementById('history').innerHTML = html;
+        } else {
+            document.getElementById('history').innerHTML = '<p>Error loading history.</p>';
+        }
+    }
+
+</script>
+</body>
+</html>

@@ -13,7 +13,10 @@
     <h1>IBM SkillsBuild</h1>
     <nav>
       <a th:href="@{/profile}">My Profile</a>
-      <a th:href="@{/logout}">Logout</a>
+      <!-- Logout now uses a form with POST -->
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
     </nav>
   </div>
 
@@ -56,6 +59,7 @@
         <h4 th:text="${course.name}">Course Name</h4>
         <p th:text="${course.description}">Course Description</p>
         <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
           <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
           <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
         </p>
@@ -70,6 +74,12 @@
     <p>
       Earn badges, track progress, and take your skills to the next level. Manage your profile for a personalized experience!
     </p>
+  </section>
+
+  <!-- Record Completion Section -->
+  <section class="record-completion-section">
+    <h3>Record Completion of a Course Here!</h3>
+    <a th:href="@{/recordcompletion}" class="course-button">Record Completion</a>
   </section>
 </main>
 

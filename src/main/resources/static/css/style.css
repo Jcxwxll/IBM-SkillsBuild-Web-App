@@ -1,13 +1,17 @@
 /************************************
   GLOBAL STYLES
 ************************************/
+
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 html, body {
-    font-family: Arial, sans-serif;
+    font-family: IBM Plex Sans, sans-serif;
     background: #142850;
     color: #fff;
     min-height: 100vh;
@@ -52,6 +56,23 @@ a:hover {
     font-weight: 600;
 }
 
+/* Logout form styling to match hyperlinks */
+.logout-form {
+    display: inline;
+}
+.logout-btn {
+    background: none;
+    border: none;
+    color: #FFD700;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+}
+.logout-btn:hover {
+    color: #fff;
+}
+
 /************************************
   LOGIN PAGE STYLES (Original)
 ************************************/
@@ -62,6 +83,8 @@ a:hover {
     width: 100%;
     height: 100vh; /* Center vertically */
 }
+
+
 .login-card {
     background: rgba(255,255,255,0.1);
     padding: 30px;
@@ -367,6 +390,56 @@ input::placeholder {
     line-height: 1.6;
 }
 
+.record-completion-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.record-completion-section p {
+    margin-bottom: 1rem;
+}
+.record-completion-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+/************************************
+  RECORD COMPLETION PAGE
+************************************/
+
+.completion-history-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: 2rem; /* spacing above the history section */
+    /* Remove overall text-align if it affects children */
+}
+
+.completion-history-section h2 {
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+.completion-history-section ul {
+    text-align: left;
+    list-style-type: disc; /* or desired style */
+    padding-left: 1rem;
+    margin: 0; /* adjust as needed */
+}
+
+.completion-history-section li {
+    margin-bottom: 0.5rem;
+    /* additional styling as needed */
+}
+
+
 /************************************
   SEARCH BAR AND FILTER STYLES
 ************************************/
@@ -447,3 +520,4 @@ input::placeholder {
         font-size: 1.6rem;
     }
 }
+

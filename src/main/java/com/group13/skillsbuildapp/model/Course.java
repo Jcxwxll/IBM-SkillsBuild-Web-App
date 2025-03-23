@@ -34,7 +34,8 @@ public class Course {
                   String url,
                   String description,
                   String category,
-                  String difficulty) {
+                  String difficulty
+    ) {
         this.name = name;
         this.url = url;
         this.description = description;
