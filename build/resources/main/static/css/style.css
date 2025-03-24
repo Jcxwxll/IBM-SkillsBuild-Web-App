@@ -304,6 +304,15 @@ input::placeholder {
     padding: 1rem 2rem;
     text-align: center;
 }
+
+.dashboard-comments {
+    margin-top: 100px;
+}
+
+.dashboard-admin {
+    margin-top: 100px;
+}
+
 .hero-section {
     text-align: center;
     margin-bottom: 2rem;
@@ -604,4 +613,80 @@ input::placeholder {
 }
 .comment-form button:hover {
     background-color: #ffc300;
+}
+
+/************************************
+  DEV TOOLS STYLING
+************************************/
+
+/* Inline styles for the comments moderation page */
+.comments-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.comments-container h2 {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.comment-item {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+.comment-item p {
+    margin: 0.5rem 0;
+}
+.comment-item small {
+    display: block;
+    color: #ccc;
+}
+.delete-button {
+    background-color: #D9534F;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+.delete-button:hover {
+    background-color: #c9302c;
+}
+
+.admin-hub-container {
+    max-width: 800px;
+    margin: 100px auto 40px auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.admin-hub-container h1 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.admin-hub-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.admin-hub-links a {
+    text-decoration: none;
+    background-color: #054ADA;
+    color: #fff;
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.admin-hub-links a:hover {
+    background-color: #00388d;
 }
