@@ -38,7 +38,8 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
-            BCryptPasswordEncoder passwordEncoder) {
+            BCryptPasswordEncoder passwordEncoder
+    ) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
@@ -49,15 +50,20 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
+                        // Public endpoints
                         .requestMatchers(
                                 "/",
                                 "/login",
                                 "/register",
-                                "/forgot-password",  // <-- ADDED for Forgot Password
+                                "/forgot-password",
                                 "/css/**",
                                 "/images/**"
-                        )
-                        .permitAll()
+                        ).permitAll()
+
+                        // Admin-only endpoints
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -73,11 +79,12 @@ public class SecurityConfig {
                                 .userService(customOAuth2UserService)
                         )
                 )
-                // Remember me config:
+                // "Remember me" config
                 .rememberMe(r -> r
                         .rememberMeParameter("remember-me")
                         .tokenValiditySeconds(86400)
                 )
+                // Logout config
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login")

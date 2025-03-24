@@ -19,6 +19,10 @@ public class UserService {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
+    public String encodePassword(String rawPassword) {
+        return passwordEncoder.encode(rawPassword);
+    }
+
     public void registerUser(String name, String email, String password) {
         // Example check for existing user
         Optional<User> existing = userRepository.findByEmail(email);

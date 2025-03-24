@@ -1,11 +1,14 @@
 package com.group13.skillsbuildapp;
 
 import com.group13.skillsbuildapp.model.Course;
+import com.group13.skillsbuildapp.model.User;
 import com.group13.skillsbuildapp.repository.CourseRepository;
+import com.group13.skillsbuildapp.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @SpringBootApplication
 public class Group13ProjectApplication {
@@ -15,9 +18,14 @@ public class Group13ProjectApplication {
 	}
 
 	@Bean
-	public CommandLineRunner loadInitialCourses(CourseRepository courseRepo) {
+	public CommandLineRunner loadInitialData(
+			CourseRepository courseRepo,
+			UserRepository userRepo,
+			BCryptPasswordEncoder encoder
+	) {
 		return args -> {
-			// If the table is empty, add some sample courses with a category
+
+			// 1) Seed some sample courses if none exist
 			if (courseRepo.count() == 0) {
 				courseRepo.save(new Course(
 						"Introduction to AI",
@@ -41,6 +49,23 @@ public class Group13ProjectApplication {
 						"Advanced"
 				));
 			}
+
+			// 2) Seed an admin user if none exists
+			userRepo.findByEmail("admin@skillsbuild.com").ifPresentOrElse(
+					adminUser -> {
+						// If found, do nothing
+					},
+					() -> {
+						// If not found, create a new admin
+						User admin = new User(
+								"Admin", // name
+								"admin@skillsbuild.com", // email
+								encoder.encode("admin123"), // hashed password
+								"ADMIN" // role
+						);
+						userRepo.save(admin);
+					}
+			);
 		};
 	}
 }
