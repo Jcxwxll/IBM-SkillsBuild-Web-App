@@ -54,26 +54,6 @@
     </div>
   </section>
 
-  <!-- Courses Section -->
-  <section class="courses-section">
-    <h3>Available Courses</h3>
-    <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
-    <div class="course-row">
-      <div class="course-card" th:each="course : ${courses}">
-        <h4 th:text="${course.name}">Course Name</h4>
-        <p th:text="${course.description}">Course Description</p>
-        <p class="course-meta">
-          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
-          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
-          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
-        </p>
-        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
-        <!-- New "View Comments" button -->
-        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
-      </div>
-    </div>
-  </section>
-
   <!-- Most Popular Courses Section -->
   <section class="courses-section">
     <h3>Most Popular Courses</h3>
@@ -89,6 +69,26 @@
           <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
         </p>
         <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses-section">
+    <h3>Available Courses</h3>
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
+    <div class="course-row">
+      <div class="course-card" th:each="course : ${courses}">
+        <h4 th:text="${course.name}">Course Name</h4>
+        <p th:text="${course.description}">Course Description</p>
+        <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
+          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
+          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
+        </p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <!-- New "View Comments" button -->
         <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
       </div>
     </div>
