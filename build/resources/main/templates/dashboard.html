@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <title>IBM SkillsBuild Dashboard</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
-
-  <!-- CSRF meta tags (if using Spring Security default CSRF) -->
   <meta name="_csrf" th:content="${_csrf.token}" />
   <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 </head>
@@ -17,7 +15,6 @@
     <h1>IBM SkillsBuild</h1>
     <nav>
       <a th:href="@{/profile}">My Profile</a>
-      <!-- Logout form -->
       <form th:action="@{/logout}" method="post" class="logout-form">
         <button type="submit" class="logout-btn">Logout</button>
       </form>
@@ -53,7 +50,6 @@
   <section class="courses-section">
     <h3>Available Courses</h3>
     <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
-
     <div class="course-row">
       <div class="course-card" th:each="course : ${courses}">
         <h4 th:text="${course.name}">Course Name</h4>
@@ -64,11 +60,13 @@
           <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
         </p>
         <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <!-- New "View Comments" button -->
+        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
       </div>
     </div>
   </section>
 
-  <!-- (Optional) Most Popular Courses Section -->
+  <!-- Most Popular Courses Section -->
   <section class="courses-section">
     <h3>Most Popular Courses</h3>
     <p class="no-courses-msg" th:if="${#lists.isEmpty(popularCourses)}">No popular courses found.</p>
@@ -83,6 +81,7 @@
           <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
         </p>
         <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
       </div>
     </div>
   </section>
@@ -123,11 +122,10 @@
 
       <!-- Submit button -->
       <button id="submitCommentBtn" class="course-button">Submit</button>
-    </div>
-
-    <!-- Display new comments here -->
-    <div id="commentsContainer">
-      <!-- We’ll prepend new comments here as they come in. -->
+      <!-- Confirmation message -->
+      <div id="commentSuccessMsg" style="display: none; color: #006400; font-weight: bold; margin-top: 0.5rem;">
+        Your comment has been submitted successfully.
+      </div>
     </div>
   </section>
 
@@ -173,8 +171,6 @@
       return;
     }
 
-    // Hard-coded userEmail for example; ideally fetch from session or pass from server
-    const userEmail = 'student@example.com';
 
     // POST /comments with JSON body
     const response = await fetch('/comments', {
@@ -185,52 +181,36 @@
       },
       body: JSON.stringify({
         courseId: parseInt(courseId),
-        userEmail: userEmail,
         rating: selectedRating,
         text: text
       })
     });
 
     if (response.ok) {
-      const savedComment = await response.json();
-      // Add it to the DOM
-      addCommentToDOM(savedComment);
+
+      // Show confirmation message
+      const successMsg = document.getElementById('commentSuccessMsg');
+      successMsg.style.display = 'block';
 
       // Clear form
       document.getElementById('commentCourseId').value = '';
       document.getElementById('commentText').value = '';
       selectedRating = 0;
       stars.forEach(s => s.classList.remove('selected'));
+
+      // Hide confirmation message after 3 seconds
+      setTimeout(() => {
+        successMsg.style.display = 'none';
+      }, 3000);
+
     } else {
       alert('Error saving comment.');
     }
   });
 
-  // 3) Add new comment to the page
-  function addCommentToDOM(comment) {
-    const container = document.getElementById('commentsContainer');
-
-    const div = document.createElement('div');
-    div.classList.add('single-comment');
-    div.style.border = '1px solid rgba(255,255,255,0.2)';
-    div.style.padding = '0.5rem';
-    div.style.marginBottom = '0.5rem';
-
-    // Format date/time if desired
-    const dateStr = new Date(comment.createdAt).toLocaleString();
-
-    div.innerHTML = `
-      <p><strong>Course ID:</strong> ${comment.courseId}</p>
-      <p><strong>Rating:</strong> ${comment.rating} stars</p>
-      <p>${comment.text}</p>
-      <small>by ${comment.userEmail} on ${dateStr}</small>
-    `;
-    // Prepend so newest comment is on top
-    container.prepend(div);
-  }
 </script>
 
-<!-- Optional CSS for star styling -->
+<!-- CSS for star styling -->
 <style>
   .star {
     font-size: 2rem;

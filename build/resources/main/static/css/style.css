@@ -278,7 +278,7 @@ input::placeholder {
   DASHBOARD PAGE STYLES (Updated)
 ************************************/
 .dashboard-main {
-    margin-top: 100px;
+    margin-top: 80px;
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
@@ -521,3 +521,68 @@ input::placeholder {
     }
 }
 
+/************************************
+  COURSE COMMENTS
+************************************/
+
+.comments-section {
+    max-width: 800px;
+    margin: 140px auto 2rem auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.comments-section h2 {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.single-comment {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.2);
+}
+.single-comment p {
+    margin: 0.5rem 0;
+}
+.single-comment small {
+    display: block;
+    color: #ccc;
+    margin-top: 0.5rem;
+}
+.comment-form {
+    margin-top: 2rem;
+}
+.comment-form h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.comment-form label {
+    color: #fff;
+    font-weight: 600;
+}
+.comment-form input[type="number"],
+.comment-form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.comment-form button {
+    background-color: #FFD700;
+    color: #142850;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.comment-form button:hover {
+    background-color: #ffc300;
+}
