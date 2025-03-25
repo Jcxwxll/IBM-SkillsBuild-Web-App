@@ -450,6 +450,10 @@ input::placeholder {
 .course-button {
     background-color: #FFD700;
     color: #000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
     padding: 0.6rem 1.2rem;
     font-weight: bold;
     font-size: 0.95rem;

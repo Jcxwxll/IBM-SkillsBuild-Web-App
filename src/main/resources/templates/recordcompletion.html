@@ -14,13 +14,13 @@
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
         <nav>
-            <!--basic navigation -->
-
             <a th:href="@{/profile}">My Profile</a>
-            <a th:href="@{/logout}">Logout</a>
+            <!-- Logout now uses a form with POST -->
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
         </nav>
     </div>
-</header>
 <!-- container for form + course history -->
 <div class="profile-container record-completion-section">
     <h3>Record Course Completion</h3>
@@ -31,8 +31,12 @@
     <form id="courseForm">
         <input type="email" id="emailField" placeholder="Enter Email">
         <input type="number" id="courseField" placeholder="Enter Course ID">
-        <button class="course-button">Record Completion</button>
+        <button id ="submitCourseButton" class="course-button">Record Completion</button>
+        <button type="button" id="viewHistoryButton" class="course-button">View History</button>
     </form>
+
+
+
     <!-- shows previous course completions -->
     <section class="completion-history-section">
         <h2>Your Completion History</h2>
@@ -41,7 +45,7 @@
 </div>
 
 <script>
-    // basic CSRF setup
+    //CSRF setup
     const csrf = {
         token: document.querySelector('meta[name="_csrf"]').content,
         header: document.querySelector('meta[name="_csrf_header"]').content
@@ -49,7 +53,7 @@
 
     const form = document.getElementById('courseForm');
     const feedback = document.getElementById('msgBox');
-    // handles form submission
+    // handle form submission
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
@@ -57,18 +61,18 @@
         const courseId = document.getElementById('courseField').value.trim();
 
         // validation
-        if (!email || !courseId) {
-            feedback.textContent = 'Missing email or course ID.';
-            feedback.style.color = 'red';
-            return;
-        }
+        //if (!email || !courseId) {
+        //    feedback.textContent = 'Missing email or course ID.';
+        //    feedback.style.color = 'red';
+        //    return;
+        //}
 
         // request payload
         const payload = {
             username: email,
             courseId: parseInt(courseId) || 0
         };
-        // sends POST request to backend
+        // send POST request to backend
         fetch('/completions', {
             method: 'POST',
             headers: {
@@ -80,8 +84,8 @@
             if (res.ok) {
                 feedback.textContent = 'Saved!';
                 feedback.style.color = 'lime';
-                loadHistory(email); // load history
-                form.reset(); //clears form
+                loadHistory(email);
+                form.reset();
             } else {
                 feedback.textContent = 'Something went wrong.';
                 feedback.style.color = 'orangered';
@@ -90,6 +94,16 @@
             console.log('POST error:', err);
             feedback.textContent = 'Could not connect.';
         });
+    });
+
+
+    document.getElementById('viewHistoryButton').addEventListener('click', function () {
+        const email = document.getElementById('emailField').value.trim();
+        if (email !== '') {
+            loadHistory(email);
+        } else {
+            alert('Please enter your email to view history.');
+        }
     });
 
     //fetch users course history
