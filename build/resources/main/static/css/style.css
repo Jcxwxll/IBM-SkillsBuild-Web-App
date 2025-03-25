@@ -662,3 +662,214 @@ input::placeholder {
 .admin-hub-links a:hover {
     background-color: #00388d;
 }
+
+/************************************
+  SOCIAL HUB PAGE STYLES
+************************************/
+
+/* Wrapper for Social Hub content */
+.social-hub-container {
+    max-width: 1200px;
+    margin: 120px auto 40px auto; /* accounts for fixed header */
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.social-hub-container h1,
+.social-hub-container h2 {
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+
+/* Add-Friend form & messages */
+.add-friend-form input[type="text"] {
+    padding: 0.5rem;
+    width: 250px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    background: transparent;
+    color: #fff;
+}
+
+.add-friend-form input[type="submit"] {
+    padding: 0.5rem 1rem;
+    background-color: #28a745;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-friend-form input[type="submit"]:hover {
+    background-color: #218838;
+}
+
+.message {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.message .error {
+    color: #FF4444;
+}
+.message .success {
+    color: #44FF44;
+}
+
+/* Basic table styling for friends and leaderboard */
+.social-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.social-table th,
+.social-table td {
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+.social-table th {
+    background-color: #054ADA;
+    color: #fff;
+}
+
+/************************************
+  SOCIAL HUB – Enhanced Styles
+************************************/
+
+/* Card-like container for the "Add a Friend" form */
+.add-friend-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Style the friend input & button together for a neat look */
+.add-friend-form {
+    display: inline-flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.add-friend-form input[type="text"] {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    min-width: 220px;
+}
+
+/* Use a button instead of input[type="submit"] for consistent styling */
+.add-friend-btn {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-friend-btn:hover {
+    background-color: #218838;
+}
+
+/* Section for Friends List & Leaderboard */
+.friends-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.friends-section h2 {
+    margin-bottom: 1rem;
+    color: #FFD700;
+}
+
+/* Enhanced table styling */
+.social-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem auto 2rem auto;
+    background-color: rgba(0,0,0,0.2); /* subtle background for contrast */
+}
+
+.social-table thead {
+    background-color: #054ADA; /* slightly darker for table header */
+}
+
+.social-table thead th {
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.social-table th,
+.social-table td {
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.social-table tbody tr:nth-of-type(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+.social-table tbody tr:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Container for leaderboard buttons: center them & allow wrap if narrow */
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* ensures they don't overflow on smaller screens */
+}
+
+/* Base style for each button link */
+.nav-link-btn {
+    display: inline-block;   /* keep them sized around their text */
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;            /* White text color */
+    transition: background-color 0.3s;
+}
+
+/* Global Leaderboard color scheme */
+.global-leaderboard-btn {
+    background-color: #FF8C00; /* Bold orange */
+}
+.global-leaderboard-btn:hover {
+    background-color: #e67e00; /* Darker orange */
+}
+
+/* Friends Leaderboard color scheme */
+.friends-leaderboard-btn {
+    background-color: #6A5ACD; /* Rich purple/blue */
+}
+.friends-leaderboard-btn:hover {
+    background-color: #5a4db5; /* Slightly darker on hover */
+}

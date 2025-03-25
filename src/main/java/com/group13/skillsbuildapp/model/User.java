@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Base64;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -47,6 +49,19 @@ public class User implements UserDetails {
     // Token for password reset (if needed)
     @Column(name = "reset_token")
     private String resetToken;
+
+    // New: Field for tracking the number of completed courses.
+    @Column(nullable = false)
+    private int completedCourses = 0;
+
+    // New: Many-to-many relationship for friends.
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "user_friends",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "friend_id")
+    )
+    private Set<User> friends = new HashSet<>();
 
     // Constructor for new user creation
     public User(String name, String email, String password, String role) {
