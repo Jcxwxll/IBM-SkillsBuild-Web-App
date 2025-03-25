@@ -11,29 +11,17 @@
 <header class="main-header">
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
-        <nav>
-            <a th:href="@{/profile}">My Profile</a>
-            <a th:href="@{/globalleaderboard}" class="global-leaderboard-btn">Global Leaderboard</a>
-            <form th:action="@{/logout}" method="post" class="logout-form">
+        <nav class="nav-bar">
+            <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+            <a th:href="@{/profile}" class="nav-link">My Profile</a>
+            <form th:action="@{/logout}" method="post" class="logout-form nav-item">
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
+            <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="nav-item">
+                <a th:href="@{/admin/hub}" class="nav-link admin-link">Dev Tools</a>
+            </div>
         </nav>
     </div>
-
-    <!-- Search Bar -->
-    <section class="search-section">
-        <form th:action="@{/search}" method="get">
-            <input type="text" name="query" placeholder="Search">
-            <select name="category">
-                <option value="">All categories</option>
-                <option th:each="cat : ${categories}"
-                        th:value="${cat}"
-                        th:text="${cat}"
-                        th:selected="${param.category == cat}"></option>
-            </select>
-            <button type="submit">Search</button>
-        </form>
-    </section>
 </header>
 
 <!-- Global Leaderboard Main Content -->

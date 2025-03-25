@@ -22,7 +22,7 @@
         <button type="submit" class="logout-btn">Logout</button>
       </form>
 
-      <a href="/socialhub">Social Hub</a>
+      <a href="/socialhub" class="nav-link">Social Hub</a>
 
       <!-- Admin-only link -->
       <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="nav-item">
