@@ -14,6 +14,9 @@
   <div class="header-content">
     <h1>IBM SkillsBuild</h1>
     <nav class="nav-bar">
+      <!-- social hub link -->
+      <a href="/socialhub" class="nav-link">Social Hub</a>
+
       <!-- Profile link -->
       <a th:href="@{/profile}" class="nav-link">My Profile</a>
 
@@ -21,8 +24,6 @@
       <form th:action="@{/logout}" method="post" class="logout-form nav-item">
         <button type="submit" class="logout-btn">Logout</button>
       </form>
-
-      <a href="/socialhub" class="nav-link">Social Hub</a>
 
       <!-- Admin-only link -->
       <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="nav-item">
