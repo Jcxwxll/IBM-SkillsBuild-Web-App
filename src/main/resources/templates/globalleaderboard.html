@@ -45,7 +45,9 @@
 
                 <!-- Number of courses completed -->
                 <span class="course-count">
-                    Courses Completed: <span th:text="${entry.courseCount}">0</span>
+                    Courses Completed:
+                    <!-- Changed courseCount -> completionCount -->
+                    <span th:text="${entry.completionCount}">0</span>
                 </span>
             </div>
         </div>
