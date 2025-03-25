@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>IBM SkillsBuild Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta name="_csrf" th:content="${_csrf.token}" />
+  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
+<body>
+
+<!-- Dashboard Header -->
+<header class="main-header">
+  <div class="header-content">
+    <h1>IBM SkillsBuild</h1>
+    <nav class="nav-bar">
+      <!-- social hub link -->
+      <a href="/socialhub" class="nav-link">Social Hub</a>
+
+      <!-- Profile link -->
+      <a th:href="@{/profile}" class="nav-link">My Profile</a>
+
+      <!-- Logout form (POST) -->
+      <form th:action="@{/logout}" method="post" class="logout-form nav-item">
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
+
+      <!-- Admin-only link -->
+      <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="nav-item">
+        <a th:href="@{/admin/hub}" class="nav-link admin-link">Dev Tools</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <form th:action="@{/search}" method="get">
+      <input type="text" name="query" placeholder="Search">
+      <select name="category">
+        <option value="">All categories</option>
+        <option th:each="cat : ${categories}"
+                th:value="${cat}"
+                th:text="${cat}"
+                th:selected="${param.category == cat}"></option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+</header>
+
+<main class="dashboard-main">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-text">
+      <h2>Empower Your Future</h2>
+      <p>Explore cutting-edge courses in AI, Cloud, Data Science, and more to boost your career!</p>
+    </div>
+  </section>
+
+  <!-- Most Popular Courses Section -->
+  <section class="popular-courses-section">
+    <h3>Most Popular Courses</h3>
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(popularCourses)}">No popular courses found.</p>
+    <div class="course-row">
+      <div class="course-card" th:each="course : ${popularCourses}">
+        <h4 th:text="${course.name}">Course Name</h4>
+        <p th:text="${course.description}">Course Description</p>
+        <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
+          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
+          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
+        </p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses-section">
+    <h3>Available Courses</h3>
+    <p class="no-courses-msg" th:if="${#lists.isEmpty(courses)}">No courses available at the moment.</p>
+    <div class="course-row">
+      <div class="course-card" th:each="course : ${courses}">
+        <h4 th:text="${course.name}">Course Name</h4>
+        <p th:text="${course.description}">Course Description</p>
+        <p class="course-meta">
+          <strong>ID:</strong> <span th:text="${course.id}">Course ID</span>
+          <strong>Category:</strong> <span th:text="${course.category}">Category</span> |
+          <strong>Difficulty:</strong> <span th:text="${course.difficulty}">Difficulty</span>
+        </p>
+        <a class="course-button" th:href="${course.url}" target="_blank">View Course</a>
+        <!-- New "View Comments" button -->
+        <a class="course-button" th:href="@{|/course/${course.id}/comments|}">View Comments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section">
+    <h3>Continue Your Learning Journey</h3>
+    <p>
+      Earn badges, track progress, and take your skills to the next level. Manage your profile for a personalized experience!
+    </p>
+  </section>
+
+  <!-- Record Completion Section -->
+  <section class="record-completion-section">
+    <h3>Record Start/Completion of a Course Here!</h3>
+    <a th:href="@{/recordstart}" class="course-button">Record Start</a>
+    <a th:href="@{/recordcompletion}" class="course-button">Record Completion</a>
+  </section>
+
+  <!-- NEW: Comment & Rating Section at the bottom -->
+  <section class="courses-section">
+    <h3>Leave a Comment & Rating</h3>
+    <!-- Input row: Course ID, clickable stars, comment, and submit -->
+    <div class="comment-input-row" style="display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center;">
+      <!-- Course ID -->
+      <input type="number" id="commentCourseId" placeholder="Course ID" style="width: 80px;" />
+
+      <!-- Star Rating (5 clickable stars) -->
+      <div id="starRating">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+
+      <!-- Comment text -->
+      <input type="text" id="commentText" placeholder="Your comment..." style="flex:1;" />
+
+      <!-- Submit button -->
+      <button id="submitCommentBtn" class="course-button">Submit</button>
+      <!-- Confirmation message -->
+      <div id="commentSuccessMsg" style="display: none; color: #006400; font-weight: bold; margin-top: 0.5rem;">
+        Your comment has been submitted successfully.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+<!-- Footer -->
+<footer class="main-footer">
+  <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
+<!-- JavaScript for star rating & comment submission -->
+<script>
+  // CSRF info from meta tags (if using Spring Security’s default CSRF)
+  const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+  const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
+  let selectedRating = 0;
+  const stars = document.querySelectorAll('#starRating .star');
+
+  // 1) Handle star clicks
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      selectedRating = parseInt(this.getAttribute('data-value'));
+      // Highlight all stars <= selectedRating
+      stars.forEach(s => {
+        const val = parseInt(s.getAttribute('data-value'));
+        if (val <= selectedRating) {
+          s.classList.add('selected');
+        } else {
+          s.classList.remove('selected');
+        }
+      });
+    });
+  });
+
+  // 2) Handle "Submit Comment" button
+  document.getElementById('submitCommentBtn').addEventListener('click', async () => {
+    const courseId = document.getElementById('commentCourseId').value.trim();
+    const text = document.getElementById('commentText').value.trim();
+
+    if (!courseId || selectedRating === 0 || !text) {
+      alert('Please enter a Course ID, select a rating, and type a comment.');
+      return;
+    }
+
+    // POST /comments with JSON body
+    const response = await fetch('/comments', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        [csrfHeader]: csrfToken
+      },
+      body: JSON.stringify({
+        courseId: parseInt(courseId),
+        rating: selectedRating,
+        text: text
+      })
+    });
+
+    if (response.ok) {
+      // Show confirmation message
+      const successMsg = document.getElementById('commentSuccessMsg');
+      successMsg.style.display = 'block';
+
+      // Clear form
+      document.getElementById('commentCourseId').value = '';
+      document.getElementById('commentText').value = '';
+      selectedRating = 0;
+      stars.forEach(s => s.classList.remove('selected'));
+
+      // Hide confirmation message after 3 seconds
+      setTimeout(() => {
+        successMsg.style.display = 'none';
+      }, 3000);
+
+    } else {
+      alert('Error saving comment.');
+    }
+  });
+</script>
+
+<!-- CSS for star styling -->
+<style>
+  .star {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #ccc; /* default star color */
+    transition: color 0.2s;
+  }
+  .star.selected {
+    color: gold; /* highlight selected star(s) in gold */
+  }
+</style>
+
+</body>
+</html>

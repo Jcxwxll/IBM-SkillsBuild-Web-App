@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Course Completion</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/profile}">My Profile</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- container for form + course history -->
+<div class="profile-container record-completion-section">
+    <h3>Record Course Completion</h3>
+    <p>Fill out the form below to log your course progress.</p>
+    <!--box for save/error messages -->
+    <div id="msgBox"></div>
+    <!--form to record course -->
+    <form id="courseForm">
+        <input type="email" id="emailField" placeholder="Enter Email">
+        <input type="number" id="courseField" placeholder="Enter Course ID">
+        <button id ="submitCourseButton" class="course-button">Record Completion</button>
+        <button type="button" id="viewHistoryButton" class="course-button">View History</button>
+    </form>
+
+
+
+    <!-- shows previous course completions -->
+    <section class="completion-history-section">
+        <h2>Your Completion History</h2>
+        <div id="historyContainer"></div>
+    </section>
+</div>
+
+<script>
+    //CSRF setup
+    const csrf = {
+        token: document.querySelector('meta[name="_csrf"]').content,
+        header: document.querySelector('meta[name="_csrf_header"]').content
+    };
+
+    const form = document.getElementById('courseForm');
+    const feedback = document.getElementById('msgBox');
+    // handle form submission
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById('emailField').value.trim();
+        const courseId = document.getElementById('courseField').value.trim();
+
+        // validation
+        //if (!email || !courseId) {
+        //    feedback.textContent = 'Missing email or course ID.';
+        //    feedback.style.color = 'red';
+        //    return;
+        //}
+
+        // request payload
+        const payload = {
+            username: email,
+            courseId: parseInt(courseId) || 0
+        };
+        // send POST request to backend
+        fetch('/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                [csrf.header]: csrf.token
+            },
+            body: JSON.stringify(payload)
+        }).then(res => {
+            if (res.ok) {
+                feedback.textContent = 'Saved!';
+                feedback.style.color = 'lime';
+                loadHistory(email);
+                form.reset();
+            } else {
+                feedback.textContent = 'Something went wrong.';
+                feedback.style.color = 'orangered';
+            }
+        }).catch(err => {
+            console.log('POST error:', err);
+            feedback.textContent = 'Could not connect.';
+        });
+    });
+
+
+    document.getElementById('viewHistoryButton').addEventListener('click', function () {
+        const email = document.getElementById('emailField').value.trim();
+        if (email !== '') {
+            loadHistory(email);
+        } else {
+            alert('Please enter your email to view history.');
+        }
+    });
+
+    //fetch users course history
+    function loadHistory(userEmail) {
+        fetch(`/completions/${encodeURIComponent(userEmail)}`)
+            .then(r => r.ok ? r.json() : Promise.reject(r.status))
+            .then(list => {
+                const container = document.getElementById('historyContainer');
+                if (!list || list.length === 0) {
+                    container.innerHTML = '<p>No completions found.</p>';
+                    return;
+                }
+
+                let html = '<ul>';
+                for (let i = 0; i < list.length; i++) {
+                    const item = list[i];
+                    const title = (item.course?.name || '(Unnamed)').trim();
+                    const time = new Date(item.completionDate).toLocaleString();
+                    const shareMsg = `I just completed ${title} on IBM SkillsBuild!`;
+                    const encoded = encodeURIComponent(shareMsg);
+                    const url = encodeURIComponent("https://skillsbuild.org");
+
+                    html += `<li>
+                              ${title} - Completed on ${time}
+                              <div class="share-buttons">
+                                <a href="https://twitter.com/intent/tweet?text=${encoded}" target="_blank" class="share-icon">
+                                  <img src="/img/x.png" alt="X Logo" title="Share on X">
+                                </a>
+                                <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}" target="_blank" class="share-icon">
+                                  <img src="/img/linkedin.png" alt="LinkedIn Logo" title="Share on LinkedIn">
+                                </a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${encoded}" target="_blank" class="share-icon">
+                                  <img src="/img/facebook.png" alt="Facebook Logo" title="Share on Facebook">
+                                </a>
+                              </div>
+                            </li>
+`;
+                }
+
+                html += '</ul>';
+                container.innerHTML = html;
+            })
+            .catch(err => {
+                console.warn('Error loading history:', err);
+                document.getElementById('historyContainer').innerHTML = '<p>History unavailable.</p>';
+            });
+    }
+</script>
+
+</body>
+</html>

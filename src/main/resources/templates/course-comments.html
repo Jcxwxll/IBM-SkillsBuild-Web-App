@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Comments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Global Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/profile}">My Profile</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- Main content with reduced top margin to minimize blank space -->
+<main class="dashboard-comments">
+    <section class="comments-section">
+        <h2>Comments for Course <span th:text="${courseId}"></span></h2>
+
+        <!-- Existing Comments -->
+        <div th:if="${#lists.isEmpty(comments)}">
+            <p style="text-align: center;">No comments yet. Be the first to leave one!</p>
+        </div>
+        <div th:each="comment : ${comments}" class="single-comment">
+            <p><strong>Rating:</strong> <span th:text="${comment.rating}"></span> / 5</p>
+            <p th:text="${comment.text}">Comment text</p>
+            <small>
+                By <span th:text="${comment.userEmail}"></span>
+                on <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy HH:mm')}"></span>
+            </small>
+        </div>
+
+        <!-- Comment Form -->
+        <div class="comment-form">
+            <h3>Leave a Comment</h3>
+            <form th:action="@{|/course/${courseId}/comments|}" method="post" th:object="${newComment}">
+                <div class="form-group">
+                    <label for="rating">Rating (1-5):</label>
+                    <input type="number" id="rating" th:field="*{rating}" min="1" max="5" required/>
+                </div>
+                <div class="form-group">
+                    <label for="text">Comment:</label>
+                    <textarea id="text" th:field="*{text}" rows="4" placeholder="Enter your comment here..." required></textarea>
+                </div>
+                <button type="submit" class="course-button">Submit Comment</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

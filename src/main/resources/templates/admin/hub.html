@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Hub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!-- Global Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild - Developer Tools</h1>
+        <nav>
+            <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+            <a th:href="@{/profile}" class="nav-link">My Profile</a>
+            <form th:action="@{/logout}" method="post" class="logout-form nav-item">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="dashboard-comments">
+    <div class="admin-hub-container">
+        <h1>Admin Hub</h1>
+        <div class="admin-hub-links">
+            <a th:href="@{/admin/users}">Manage Users</a>
+            <a th:href="@{/admin/comments}">Moderate Comments</a>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

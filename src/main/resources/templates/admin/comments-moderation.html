@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Comments Moderation</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
+<body>
+<!-- Global Header -->
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild - Admin Moderation</h1>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/users}">Admin Tools</a>
+            <a th:href="@{/logout}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                Logout
+            </a>
+            <form id="logout-form" th:action="@{/logout}" method="post" style="display:none;"></form>
+        </nav>
+    </div>
+</header>
+
+<main class="dashboard-admin">
+    <div class="comments-container">
+        <h2>Comments Moderation</h2>
+        <div th:if="${#lists.isEmpty(comments)}">
+            <p style="text-align: center;">No comments available for moderation.</p>
+        </div>
+        <div th:each="comment : ${comments}" class="comment-item">
+            <p><strong>Course ID:</strong> <span th:text="${comment.courseId}"></span></p>
+            <p><strong>Rating:</strong> <span th:text="${comment.rating}"></span> / 5</p>
+            <p><strong>Comment:</strong> <span th:text="${comment.text}"></span></p>
+            <p>
+                <small>
+                    Posted by <span th:text="${comment.userEmail}"></span> on
+                    <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy HH:mm')}"></span>
+                </small>
+            </p>
+            <form th:action="@{'/admin/comments/delete/' + ${comment.id}}" method="post">
+                <button type="submit" class="delete-button">Delete Comment</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 IBM SkillsBuild. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,95 +1,160 @@
-/* Background Gradient */
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to bottom, #4A90E2, #142850);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/************************************
+  GLOBAL STYLES
+************************************/
+
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap');
+
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    font-family: IBM Plex Sans, sans-serif;
+    background: #142850;
+    color: #fff;
+    min-height: 100vh;
 }
 
-/* Login Card */
+/* Global anchor styling: all links will be yellow */
+a {
+    text-decoration: none;
+    color: #FFD700;
+    transition: 0.3s;
+}
+a:hover {
+    color: #fff;
+}
+
+/************************************
+  HEADER (Dashboard & Global)
+************************************/
+
+.main-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-header h1 {
+    font-size: 1.8rem;
+    color: #FFD700;
+}
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: #FFD700;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: #fff;
+}
+
+.logout-form {
+    display: inline;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: #FFD700;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+}
+.logout-btn:hover {
+    color: #fff;
+}
+
+/************************************
+  LOGIN PAGE STYLES
+************************************/
 .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
+    height: 100vh;
 }
-
 .login-card {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
     border-radius: 15px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255,255,255,0.2);
     text-align: center;
-    width: 350px;
+    width: 400px;
 }
-
-/* Profile Icon */
 .profile-icon {
     font-size: 50px;
     color: white;
 }
-
-/* Headings */
-h2 {
+.login-card h2 {
     color: white;
     font-size: 24px;
     margin-bottom: 20px;
 }
-
-/* Input Fields */
 .input-container {
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255,255,255,0.2);
     border-radius: 5px;
     padding: 10px;
     margin: 10px 0;
 }
-
 .input-container i {
     color: white;
     margin-right: 10px;
 }
-
 input {
     border: none;
     background: transparent;
     outline: none;
     color: white;
-    font-size: 16px;
+    font-size: 18px;
     width: 100%;
 }
-
 input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255,255,255,0.7);
 }
-
-/* Extra Options (Remember me & Forgot Password) */
 .extra-options {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
     margin: 10px 0;
 }
-
 .extra-options label {
     color: white;
 }
-
 .extra-options a {
     color: #FFD700;
-    text-decoration: none;
 }
-
-/* Login Button */
 .login-btn {
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
     color: white;
     font-size: 16px;
     padding: 10px;
@@ -98,19 +163,921 @@ input::placeholder {
     cursor: pointer;
     transition: 0.3s;
 }
-
 .login-btn:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255,255,255,0.4);
 }
-
-/* Register Link */
 .register-link {
     margin-top: 15px;
     font-size: 14px;
     color: white;
 }
-
 .register-link a {
     color: #FFD700;
+}
+.login-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+    justify-content: center;
+}
+.forgot-btn {
+    background: #D9534F;
+}
+.github-btn {
+    background: #444;
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/************************************
+  PROFILE PAGE STYLES
+************************************/
+.profile-container {
+    max-width: 800px;
+    margin: 100px auto 40px auto; /* Account for fixed header */
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+.profile-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #FFD700;
+}
+.profile-error {
+    color: #FF4444;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.profile-success {
+    color: #44FF44;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.profile-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.profile-left {
+    flex: 1 1 250px;
+    max-width: 300px;
+    text-align: center;
+}
+.profile-image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+.profile-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #FFD700;
+}
+.profile-basic-info p {
+    margin: 5px 0;
+    color: #fff;
+}
+.profile-right {
+    flex: 1 1 400px;
+    max-width: 480px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+}
+.form-group input[type="text"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.btn-save {
+    background-color: #054ADA;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-save:hover {
+    background-color: #00388d;
+}
+.btn-back {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    padding: 8px 12px;
     text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+.btn-back:hover {
+    background-color: rgba(255,255,255,0.4);
+}
+
+/************************************
+  DASHBOARD PAGE STYLES
+************************************/
+.dashboard-main {
+    margin-top: 100px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.hero-text h2 {
+    font-size: 2rem;
+    color: #FFD700;
+    margin-bottom: 0.5rem;
+}
+.hero-text p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/*
+   Added distinct styling for the .popular-courses-section
+   to make it stand out a bit from .courses-section
+*/
+.popular-courses-section {
+    background: rgba(255,255,255,0.2);
+    padding: 1.5rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.popular-courses-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.courses-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.courses-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.no-courses-msg {
+    color: #FFD700;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.course-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+.course-row::-webkit-scrollbar {
+    height: 6px;
+}
+.course-row::-webkit-scrollbar-thumb {
+    background-color: rgba(255,215,0,0.7);
+    border-radius: 3px;
+}
+.course-card {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 280px;
+    flex: 0 0 auto;
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+.course-card h4 {
+    margin-bottom: 0.5rem;
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+.course-card p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #fff;
+}
+.course-meta {
+    font-size: 0.85rem;
+    color: #EEE;
+    margin-bottom: 1rem;
+}
+.course-button {
+    background-color: #FFD700;
+    color: #142850;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.course-button:hover {
+    background-color: #ffc300;
+}
+.info-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.info-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.info-section p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.record-completion-section {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.record-completion-section p {
+    margin-bottom: 1rem;
+}
+
+.record-completion-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+/************************************
+  RECORD COMPLETION PAGE
+************************************/
+.share-buttons {
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+
+.share-buttons .share-icon img {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    transition: opacity 0.3s;
+}
+
+.share-buttons .share-icon img:hover {
+    opacity: 0.8;
+}
+
+.profile-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.profile-container input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #3b4a61;
+    color: white;
+}
+
+.course-button {
+    background-color: #FFD700;
+    color: #000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.course-button:hover {
+    background-color: #e6c200;
+}
+
+#message-container {
+    margin: 1rem 0;
+    color: lime;
+}
+
+.completion-history-section h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.completion-history-section ul {
+    padding-left: 1.2rem;
+}
+
+.completion-history-section li {
+    margin-bottom: 0.6rem;
+    color: white;
+}
+
+/************************************
+  RECORD START PAGE
+************************************/
+
+/* Container for the record start page */
+.profile-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+/* Input fields styling */
+.profile-container input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #3b4a61;
+    color: white;
+}
+
+/* Button styling (used for both record and view actions) */
+.course-button {
+    background-color: #FFD700;
+    color: #000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.course-button:hover {
+    background-color: #e6c200;
+}
+
+/* Message container adapted for record start page */
+#msgBox {
+    margin: 1rem 0;
+    color: lime;
+}
+/************************************
+  SEARCH BAR STYLES
+************************************/
+.search-section {
+    display: flex;
+    justify-content: center;
+}
+
+.search-section form {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-section input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    background-color: white;
+    color: black;
+}
+
+.search-section button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #FFD700;
+    color: #142850;
+    border: none;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+.search-section button:hover {
+    background-color: #ffc300;
+}
+
+/************************************
+  GLOBAL LEADERBOARD PAGE STYLES
+************************************/
+.global-leaderboard-main {
+    margin-top: 80px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.global-leaderboard-section h2 {
+    color: #FFD700;
+    margin-bottom: 1.5rem;
+}
+
+.global-leaderboard-entry {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Styling for the leaderboard rank */
+.leaderboard-rank {
+    margin-right: 1rem;
+    font-weight: bold;
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+
+.global-leaderboard-entry .user-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+
+.global-leaderboard-entry .course-count {
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .global-leaderboard-main {
+        padding: 1rem;
+    }
+    .global-leaderboard-entry {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/************************************
+  PAGE NAVIGATION
+************************************/
+.page-nav-controls {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.page-nav-controls a {
+    background: #FFD700;
+    color: #142850;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.page-nav-controls a:hover {
+    background-color: #ffc300;
+}
+
+/************************************
+  FOOTER
+************************************/
+.main-footer {
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 3rem;
+    margin-top: 2rem;
+}
+.main-footer p {
+    font-size: 0.9rem;
+    color: #FFD700;
+}
+
+/************************************
+  RESPONSIVE DESIGN
+************************************/
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .header-content nav a {
+        margin: 0.5rem;
+    }
+    .dashboard-main {
+        padding: 1rem;
+    }
+    .course-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .course-card {
+        min-width: 220px;
+        margin: 0 auto;
+    }
+    .hero-text h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/************************************
+  COURSE COMMENTS
+************************************/
+.comments-section {
+    max-width: 800px;
+    margin: 140px auto 2rem auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.comments-section h2 {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.single-comment {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.2);
+}
+.single-comment p {
+    margin: 0.5rem 0;
+}
+.single-comment small {
+    display: block;
+    color: #ccc;
+    margin-top: 0.5rem;
+}
+.comment-form {
+    margin-top: 2rem;
+}
+.comment-form h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.comment-form label {
+    color: #fff;
+    font-weight: 600;
+}
+.comment-form input[type="number"],
+.comment-form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.comment-form button {
+    background-color: #FFD700;
+    color: #142850;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.comment-form button:hover {
+    background-color: #ffc300;
+}
+
+/************************************
+  DEV TOOLS STYLING
+************************************/
+.comments-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.comments-container h2 {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.comment-item {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+.comment-item p {
+    margin: 0.5rem 0;
+}
+.comment-item small {
+    display: block;
+    color: #ccc;
+}
+.delete-button {
+    background-color: #D9534F;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+.delete-button:hover {
+    background-color: #c9302c;
+}
+.admin-hub-container {
+    max-width: 800px;
+    margin: 100px auto 40px auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.admin-hub-container h1 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+.admin-hub-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.admin-hub-links a {
+    text-decoration: none;
+    background-color: #054ADA;
+    color: #fff;
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.admin-hub-links a:hover {
+    background-color: #00388d;
+}
+
+/************************************
+  SOCIAL HUB PAGE STYLES
+************************************/
+
+/* Wrapper for Social Hub content */
+.social-hub-container {
+    max-width: 1200px;
+    margin: 120px auto 40px auto; /* accounts for fixed header */
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.social-hub-container h1,
+.social-hub-container h2 {
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 1rem;
+}
+
+
+/* Add-Friend form & messages */
+.add-friend-form input[type="text"] {
+    padding: 0.5rem;
+    width: 250px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    background: transparent;
+    color: #fff;
+}
+
+.add-friend-form input[type="submit"] {
+    padding: 0.5rem 1rem;
+    background-color: #28a745;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-friend-form input[type="submit"]:hover {
+    background-color: #218838;
+}
+
+.message {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.message .error {
+    color: #FF4444;
+}
+.message .success {
+    color: #44FF44;
+}
+
+/* Basic table styling for friends and leaderboard */
+.social-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.social-table th,
+.social-table td {
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+.social-table th {
+    background-color: #054ADA;
+    color: #fff;
+}
+
+/************************************
+  SOCIAL HUB – Enhanced Styles
+************************************/
+
+/* Card-like container for the "Add a Friend" form */
+.add-friend-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Style the friend input & button together for a neat look */
+.add-friend-form {
+    display: inline-flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.add-friend-form input[type="text"] {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    min-width: 220px;
+}
+
+/* Use a button instead of input[type="submit"] for consistent styling */
+.add-friend-btn {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-friend-btn:hover {
+    background-color: #218838;
+}
+
+/* Section for Friends List & Leaderboard */
+.friends-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.friends-section h2 {
+    margin-bottom: 1rem;
+    color: #FFD700;
+}
+
+/* Enhanced table styling */
+.social-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem auto 2rem auto;
+    background-color: rgba(0,0,0,0.2); /* subtle background for contrast */
+}
+
+.social-table thead {
+    background-color: #054ADA; /* slightly darker for table header */
+}
+
+.social-table thead th {
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.social-table th,
+.social-table td {
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.social-table tbody tr:nth-of-type(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+.social-table tbody tr:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Container for leaderboard buttons: center them & allow wrap if narrow */
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* ensures they don't overflow on smaller screens */
+}
+
+/* Base style for each button link */
+.nav-link-btn {
+    display: inline-block;   /* keep them sized around their text */
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;            /* White text color */
+    transition: background-color 0.3s;
+}
+
+/* Global Leaderboard color scheme */
+.global-leaderboard-btn {
+    background-color: #FF8C00; /* Bold orange */
+}
+.global-leaderboard-btn:hover {
+    background-color: #e67e00; /* Darker orange */
+}
+
+/* Friends Leaderboard color scheme */
+.friends-leaderboard-btn {
+    background-color: #6A5ACD; /* Rich purple/blue */
+}
+.friends-leaderboard-btn:hover {
+    background-color: #5a4db5; /* Slightly darker on hover */
 }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Course Start</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-content">
+        <h1>IBM SkillsBuild</h1>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/profile}">My Profile</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<div class="profile-container record-completion-section">
+    <h3>Record Course Start</h3>
+    <p>Fill out the form below to log the start of your course.</p>
+
+    <div id="msgBox"></div>
+
+    <form id="startForm">
+        <input type="email" id="emailField" placeholder="Enter Email" required>
+        <input type="number" id="courseField" placeholder="Enter Course ID" required>
+        <button id="submitStartButton" class="course-button">Record Start</button>
+    </form>
+</div>
+
+<script>
+    // Basic CSRF setup
+    const csrf = {
+        token: document.querySelector('meta[name="_csrf"]').content,
+        header: document.querySelector('meta[name="_csrf_header"]').content
+    };
+
+    const form = document.getElementById('startForm');
+    const feedback = document.getElementById('msgBox');
+
+    // Handle form submission for "Record Start"
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('emailField').value.trim();
+        const courseId = document.getElementById('courseField').value.trim();
+
+        if (!email || !courseId) {
+            feedback.textContent = 'Missing email or course ID.';
+            feedback.style.color = 'red';
+            return;
+        }
+
+        const payload = {
+            username: email,
+            courseId: parseInt(courseId, 10)
+        };
+
+        fetch('/starts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                [csrf.header]: csrf.token
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(res => {
+                if (res.ok) {
+                    feedback.textContent = 'Start time saved!';
+                    feedback.style.color = 'lime';
+                    form.reset();
+                } else {
+                    feedback.textContent = 'Something went wrong.';
+                    feedback.style.color = 'orangered';
+                }
+            })
+            .catch(err => {
+                console.error('POST error:', err);
+                feedback.textContent = 'Could not connect.';
+            });
+    });
+</script>
+
+</body>
+</html>
