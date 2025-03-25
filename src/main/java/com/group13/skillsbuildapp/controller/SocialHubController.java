@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
 import java.security.Principal;
 import java.util.List;
 import java.util.Set;
@@ -18,8 +19,10 @@ public class SocialHubController {
 
     @GetMapping("/socialhub")
     public String getSocialHub(Model model, Principal principal) {
-        // Load the current user's friends and friend leaderboard.
+        // Load the current user's friends (this will also refresh completedCourses)
         Set<User> friends = friendService.getFriendsForCurrentUser(principal);
+
+        // Load friend leaderboard (sorted by updated completedCourses)
         List<User> friendLeaderboard = friendService.getFriendLeaderboard(principal);
 
         model.addAttribute("friends", friends);
@@ -31,7 +34,6 @@ public class SocialHubController {
     public String addFriend(@RequestParam("friendUsername") String friendUsername,
                             Model model, Principal principal) {
         boolean success = friendService.addFriend(friendUsername, principal);
-        // Use flash attributes or model attributes as needed; here we simply redirect.
         if (!success) {
             model.addAttribute("error", "Unable to add friend. Please check the username or try again.");
         } else {

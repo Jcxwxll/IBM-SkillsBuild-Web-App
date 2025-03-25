@@ -1,26 +1,40 @@
 package com.group13.skillsbuildapp.dto;
 
-
-// this class transfers the usernames and course completion count on the global leaderboard
 public class GlobalLeaderboard {
+    private Long id;           // newly added
     private String name;
-    private long courseCount;
+    private long completionCount;
 
-    public GlobalLeaderboard(String name, long courseCount) {
+    // Constructor for global leaderboard (when we only pass name, count)
+    public GlobalLeaderboard(String name, long completionCount) {
         this.name = name;
-        this.courseCount = courseCount;
+        this.completionCount = completionCount;
     }
 
-    // getters and setters
+    // NEW Constructor for friend leaderboard that includes user ID
+    public GlobalLeaderboard(Long id, String name, long completionCount) {
+        this.id = id;
+        this.name = name;
+        this.completionCount = completionCount;
+    }
+
+    // Getters and setters...
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
     public String getName() {
         return name;
     }
-
     public void setName(String name) {
         this.name = name;
     }
-
-    public long getCourseCount() {
-        return courseCount;
+    public long getCompletionCount() {
+        return completionCount;
+    }
+    public void setCompletionCount(long completionCount) {
+        this.completionCount = completionCount;
     }
 }

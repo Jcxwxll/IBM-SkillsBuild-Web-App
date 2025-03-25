@@ -30,23 +30,18 @@
     <section class="social-hub-container">
         <h1>Social Hub</h1>
 
-        <!-- New paragraph explaining the Social Hub -->
+        <!-- Brief description of the Social Hub -->
         <p style="text-align: center; max-width: 800px; margin: 0 auto 1.5rem auto; font-size: large">
             Welcome to the Social Hub! Stay connected with fellow learners by adding them to your friends list.
             Compare your progress through the friends leaderboard, celebrate achievements, and explore new courses together.
             It’s a great way to stay motivated and help each other along the way!
         </p>
 
-        <!-- Buttons for Global & Friends Leaderboard, now using special classes -->
         <div class="nav-buttons">
-            <a th:href="@{/globalleaderboard}"
-               class="nav-link-btn global-leaderboard-btn">Global Leaderboard</a>
-
-            <a th:href="@{/socialhub/friendsLeaderboard}"
-               class="nav-link-btn friends-leaderboard-btn">Friends Leaderboard</a>
+            <a th:href="@{/globalleaderboard}" class="nav-link-btn global-leaderboard-btn">Global Leaderboard</a>
+            <a th:href="@{/socialhub/friendsLeaderboard}" class="nav-link-btn friends-leaderboard-btn">Friends Leaderboard</a>
         </div>
 
-        <!-- Inline messages (error/success) -->
         <div class="message">
             <div th:if="${error}" class="error">
                 <p th:text="${error}"></p>
@@ -56,7 +51,6 @@
             </div>
         </div>
 
-        <!-- Add Friend: moved into a card-like section for a clean, consistent look -->
         <section class="add-friend-section">
             <h2>Add a Friend</h2>
             <form class="add-friend-form" th:action="@{/socialhub/addFriend}" method="post">

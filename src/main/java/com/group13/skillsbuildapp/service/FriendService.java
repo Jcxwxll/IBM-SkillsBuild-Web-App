@@ -1,9 +1,11 @@
 package com.group13.skillsbuildapp.service;
 
+import com.group13.skillsbuildapp.dto.GlobalLeaderboard;
 import com.group13.skillsbuildapp.model.User;
 import com.group13.skillsbuildapp.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.security.Principal;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -44,15 +46,49 @@ public class FriendService {
         return true;
     }
 
-    // Retrieve the current user's friends.
+    // Retrieve the current user's friends, updating each friend's
+    // 'completedCourses' from the CompletionRecord table.
     public Set<User> getFriendsForCurrentUser(Principal principal) {
-        return getCurrentUser(principal).getFriends();
+        User currentUser = getCurrentUser(principal);
+        Set<User> friends = currentUser.getFriends();
+
+        updateCompletionCounts(friends);
+        return friends;
     }
 
-    // Get friend leaderboard: sorted list of friends by number of completed courses (descending)
+    // Get friend leaderboard: sorted by updated 'completedCourses' (descending)
     public List<User> getFriendLeaderboard(Principal principal) {
-        return getFriendsForCurrentUser(principal).stream()
+        Set<User> friends = getFriendsForCurrentUser(principal);
+
+        // Convert to List and sort by 'completedCourses'
+        return friends.stream()
                 .sorted(Comparator.comparingInt(User::getCompletedCourses).reversed())
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Private helper method:
+     * For each User in 'friends', fetch their real-time completion count from the DB,
+     * then set user.completedCourses so that it displays accurately in the UI.
+     */
+    private void updateCompletionCounts(Set<User> friends) {
+        if (friends.isEmpty()) return;
+
+        // 1) Collect friend IDs
+        List<Long> friendIds = friends.stream()
+                .map(User::getId)
+                .toList();
+
+        // 2) Query the repository for actual completion counts
+        List<GlobalLeaderboard> friendCompletions = userRepository.findLeaderboardByUserIds(friendIds);
+        // Map from userId -> count
+        Map<Long, Long> idToCount = friendCompletions.stream()
+                .collect(Collectors.toMap(GlobalLeaderboard::getId, GlobalLeaderboard::getCompletionCount));
+
+        // 3) Update each friend’s "completedCourses" in-memory (not persisted)
+        for (User friend : friends) {
+            long count = idToCount.getOrDefault(friend.getId(), 0L);
+            friend.setCompletedCourses((int) count);
+        }
     }
 }
