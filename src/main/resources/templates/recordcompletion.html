@@ -14,13 +14,15 @@
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
         <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
             <a th:href="@{/profile}">My Profile</a>
-            <!-- Logout now uses a form with POST -->
             <form th:action="@{/logout}" method="post" class="logout-form">
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
         </nav>
     </div>
+</header>
+
 <!-- container for form + course history -->
 <div class="profile-container record-completion-section">
     <h3>Record Course Completion</h3>

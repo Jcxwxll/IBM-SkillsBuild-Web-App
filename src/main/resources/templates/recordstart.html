@@ -13,6 +13,7 @@
     <div class="header-content">
         <h1>IBM SkillsBuild</h1>
         <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
             <a th:href="@{/profile}">My Profile</a>
             <form th:action="@{/logout}" method="post" class="logout-form">
                 <button type="submit" class="logout-btn">Logout</button>
