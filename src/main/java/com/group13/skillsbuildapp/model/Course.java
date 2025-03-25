@@ -25,30 +25,28 @@ public class Course {
     @Column(nullable = false)
     private String difficulty;  // e.g., "Beginner", "Intermediate", "Advanced"
 
-    // 1) No-args constructor (required by JPA)
+    @Column(name = "click_count", nullable = false)
+    private int clickCount = 0; // Provide a default
+
+    // No-arg constructor (JPA requirement)
     public Course() {
     }
 
-    // 2) Full constructor: pass all fields
+    // Five-arg constructor that defaults clickCount
     public Course(String name,
                   String url,
                   String description,
                   String category,
-                  String difficulty
-    ) {
+                  String difficulty) {
         this.name = name;
         this.url = url;
         this.description = description;
         this.category = category;
         this.difficulty = difficulty;
+        this.clickCount = 0; // default
     }
 
-    // (Optional) Overloaded constructor if you want to omit difficulty:
-    public Course(String name, String url, String description) {
-        this(name, url, description, "Uncategorized", "Medium");
-    }
-
-    // Getters / Setters below
+    // Getters / Setters
     public Long getId() {
         return id;
     }
@@ -86,5 +84,12 @@ public class Course {
     }
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
+    }
+
+    public int getClickCount() {
+        return clickCount;
+    }
+    public void setClickCount(int clickCount) {
+        this.clickCount = clickCount;
     }
 }

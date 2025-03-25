@@ -55,7 +55,6 @@ a:hover {
     color: #FFD700;
 }
 
-/* Make nav items display in a row with uniform spacing */
 .nav-bar {
     display: flex;
     align-items: center;
@@ -64,7 +63,7 @@ a:hover {
 
 .nav-link {
     font-weight: 600;
-    color: #FFD700; /* same accent color as your h1 */
+    color: #FFD700;
     text-decoration: none;
 }
 
@@ -72,7 +71,6 @@ a:hover {
     color: #fff;
 }
 
-/* The logout form displayed inline as a nav item */
 .logout-form {
     display: inline;
 }
@@ -84,26 +82,22 @@ a:hover {
     font-size: 1rem;
     cursor: pointer;
     font-weight: 600;
-    /* remove default padding/margin */
     padding: 0;
 }
-
 .logout-btn:hover {
     color: #fff;
 }
 
 /************************************
-  LOGIN PAGE STYLES (Original)
+  LOGIN PAGE STYLES
 ************************************/
 .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100vh; /* Center vertically */
+    height: 100vh;
 }
-
-
 .login-card {
     background: rgba(255,255,255,0.1);
     padding: 30px;
@@ -198,7 +192,7 @@ input::placeholder {
 }
 
 /************************************
-  PROFILE PAGE STYLES (Original)
+  PROFILE PAGE STYLES
 ************************************/
 .profile-container {
     max-width: 800px;
@@ -294,7 +288,7 @@ input::placeholder {
 }
 
 /************************************
-  DASHBOARD PAGE STYLES (Updated)
+  DASHBOARD PAGE STYLES
 ************************************/
 .dashboard-main {
     margin-top: 100px;
@@ -303,14 +297,6 @@ input::placeholder {
     margin-right: auto;
     padding: 1rem 2rem;
     text-align: center;
-}
-
-.dashboard-comments {
-    margin-top: 100px;
-}
-
-.dashboard-admin {
-    margin-top: 100px;
 }
 
 .hero-section {
@@ -328,6 +314,28 @@ input::placeholder {
     line-height: 1.6;
     font-size: 1rem;
 }
+
+/*
+   Added distinct styling for the .popular-courses-section
+   to make it stand out a bit from .courses-section
+*/
+.popular-courses-section {
+    background: rgba(255,255,255,0.2);
+    padding: 1.5rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.popular-courses-section h3 {
+    color: #FFD700;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .courses-section {
     background: rgba(255,255,255,0.1);
     padding: 1.5rem;
@@ -437,39 +445,7 @@ input::placeholder {
 }
 
 /************************************
-  RECORD COMPLETION PAGE
-************************************/
-
-.completion-history-section {
-    background: rgba(255,255,255,0.1);
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    margin-top: 2rem; /* spacing above the history section */
-    /* Remove overall text-align if it affects children */
-}
-
-.completion-history-section h2 {
-    text-align: center;
-    color: #FFD700;
-    margin-bottom: 1rem;
-}
-
-.completion-history-section ul {
-    text-align: left;
-    list-style-type: disc; /* or desired style */
-    padding-left: 1rem;
-    margin: 0; /* adjust as needed */
-}
-
-.completion-history-section li {
-    margin-bottom: 0.5rem;
-    /* additional styling as needed */
-}
-
-
-/************************************
-  SEARCH BAR AND FILTER STYLES
+  SEARCH BAR STYLES
 ************************************/
 .search-section {
     display: flex;
@@ -552,7 +528,6 @@ input::placeholder {
 /************************************
   COURSE COMMENTS
 ************************************/
-
 .comments-section {
     max-width: 800px;
     margin: 140px auto 2rem auto;
@@ -618,8 +593,6 @@ input::placeholder {
 /************************************
   DEV TOOLS STYLING
 ************************************/
-
-/* Inline styles for the comments moderation page */
 .comments-container {
     max-width: 900px;
     margin: 2rem auto;
@@ -658,7 +631,6 @@ input::placeholder {
 .delete-button:hover {
     background-color: #c9302c;
 }
-
 .admin-hub-container {
     max-width: 800px;
     margin: 100px auto 40px auto;

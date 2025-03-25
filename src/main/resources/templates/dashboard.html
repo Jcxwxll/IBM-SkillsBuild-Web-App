@@ -55,10 +55,9 @@
   </section>
 
   <!-- Most Popular Courses Section -->
-  <section class="courses-section">
+  <section class="popular-courses-section">
     <h3>Most Popular Courses</h3>
     <p class="no-courses-msg" th:if="${#lists.isEmpty(popularCourses)}">No popular courses found.</p>
-
     <div class="course-row">
       <div class="course-card" th:each="course : ${popularCourses}">
         <h4 th:text="${course.name}">Course Name</h4>
@@ -179,7 +178,6 @@
       return;
     }
 
-
     // POST /comments with JSON body
     const response = await fetch('/comments', {
       method: 'POST',
@@ -195,7 +193,6 @@
     });
 
     if (response.ok) {
-
       // Show confirmation message
       const successMsg = document.getElementById('commentSuccessMsg');
       successMsg.style.display = 'block';
@@ -215,7 +212,6 @@
       alert('Error saving comment.');
     }
   });
-
 </script>
 
 <!-- CSS for star styling -->

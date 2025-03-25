@@ -1,8 +1,8 @@
 package com.group13.skillsbuildapp.controller;
 
-import com.group13.skillsbuildapp.model.Course;
-import com.group13.skillsbuildapp.repository.CourseRepository;
+import    com.group13.skillsbuildapp.model.Course;
 import com.group13.skillsbuildapp.repository.CompletionRecordRepository;
+import com.group13.skillsbuildapp.repository.CourseRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
@@ -36,7 +36,8 @@ public class CourseController {
                 .distinct()
                 .collect(Collectors.toList());
 
-        // 3) Fetch the top 3 most popular courses
+        // 3) Fetch the top 3 most popular courses from the completion records
+        //    This code depends on your CompletionRecordRepository implementation
         Page<Course> popularCoursesPage = completionRecordRepository.findMostPopularCourses(PageRequest.of(0, 3));
         List<Course> popularCourses = popularCoursesPage.getContent();
 
@@ -52,21 +53,24 @@ public class CourseController {
     public String searchCourse(
             @RequestParam(required = false) String query,
             @RequestParam(required = false) String category,
-            Model model) {
-
+            Model model
+    ) {
         List<Course> filteredCourses;
 
-        if ((query == null || query.isEmpty()) && (category == null || category.isEmpty())) {
-            // No search/filter => all courses
+        boolean hasQuery = (query != null && !query.isEmpty());
+        boolean hasCategory = (category != null && !category.isEmpty());
+
+        if (!hasQuery && !hasCategory) {
+            // No search or filter => all courses
             filteredCourses = courseRepository.findAll();
-        } else if (query != null && !query.isEmpty() && (category == null || category.isEmpty())) {
+        } else if (hasQuery && !hasCategory) {
             // Name-only search
             filteredCourses = courseRepository.findByNameContainingIgnoreCase(query);
-        } else if ((query == null || query.isEmpty()) && category != null && !category.isEmpty()) {
+        } else if (!hasQuery && hasCategory) {
             // Category-only search
             filteredCourses = courseRepository.findByCategory(category);
         } else {
-            // Name + category search
+            // Both name + category
             filteredCourses = courseRepository.findByNameContainingIgnoreCaseAndCategory(query, category);
         }
 
